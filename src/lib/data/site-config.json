@@ -1,0 +1,15 @@
+{
+	"name": "Chudi Nnorukam",
+	"title": "AI Systems Architect & Prompt Engineer",
+	"tagline": "I design agent-based architectures and prompt pipelines that turn complex workflows into simple, self-improving systems.",
+	"mission": "I help founders, creators and small teams reclaim time and focus by eliminating manual work.",
+	"uniqueEdge": "A trauma-informed, systems-thinking lens on micro-SaaS and autonomous workflows.",
+	"email": "contact@chudi-nnorukam.com",
+	"website": "https://chudi-nnorukam-portfolio.vercel.app/",
+	"leadMagnet": {
+		"title": "50 Agent-Ready Prompt & Workflow Templates",
+		"subtitle": "Solopreneur Edition",
+		"description": "Stop prompting from scratch. Grab 50 ready-to-run templates built for solopreneurs.",
+		"downloadUrl": "/downloads/50-prompt-templates.pdf"
+	}
+}

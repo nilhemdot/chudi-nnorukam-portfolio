@@ -1,0 +1,34 @@
+{
+	"coreValues": [
+		{
+			"id": 1,
+			"title": "Simplicity over complexity",
+			"description": "A good workflow solves one thing well."
+		},
+		{
+			"id": 2,
+			"title": "Proof over promise",
+			"description": "Real wins matter more than hype."
+		},
+		{
+			"id": 3,
+			"title": "Systems thinking",
+			"description": "Every piece (content → tools → people) belongs in a living architecture."
+		},
+		{
+			"id": 4,
+			"title": "Human-centered automation",
+			"description": "Agents exist to enable humans, not replace them."
+		},
+		{
+			"id": 5,
+			"title": "Integrity & alignment",
+			"description": "No shortcuts, no manipulation. Build for sustainability."
+		}
+	],
+	"mission": [
+		"Build lean, autonomous workflows (agents + prompts + integrations) that scale without chaos.",
+		"Empower creators to stop spinning wheels and start expressing their highest leverage ideas.",
+		"Make automation human-aligned and ethically sound — tools that serve purpose, not the other way round."
+	]
+}

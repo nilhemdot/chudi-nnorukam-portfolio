@@ -1,0 +1,38 @@
+{
+	"hero": {
+		"headline": "Stop prompting from scratch. Start shipping faster.",
+		"subheadline": "50 agent-ready prompt & workflow templates built for solopreneurs who are done spinning wheels.",
+		"cta": "Get Your Free Templates"
+	},
+	"benefits": [
+		{
+			"id": 1,
+			"title": "Simplicity over complexity",
+			"description": "A good workflow solves one thing well. No bloat, no feature creep—just tools that do exactly what they say.",
+			"icon": "zap"
+		},
+		{
+			"id": 2,
+			"title": "Proof over promise",
+			"description": "Real wins matter more than hype. Every template is battle-tested in actual solopreneur workflows.",
+			"icon": "shield-check"
+		},
+		{
+			"id": 3,
+			"title": "Systems thinking",
+			"description": "Every piece (content → tools → people) belongs in a living architecture. Build systems that evolve with you.",
+			"icon": "network"
+		},
+		{
+			"id": 4,
+			"title": "Human-centered automation",
+			"description": "Agents exist to enable humans, not replace them. Reclaim time and focus for what matters most.",
+			"icon": "users"
+		}
+	],
+	"voice": {
+		"tone": "Clear and grounded",
+		"style": "Slightly ironic, quietly confident",
+		"quote": "You don't automate nothing — you first fix something that works."
+	}
+}

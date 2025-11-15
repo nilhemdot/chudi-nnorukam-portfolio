@@ -1,0 +1,54 @@
+{
+	"projects": [
+		{
+			"id": 1,
+			"name": "Repurpose AI",
+			"category": "Content Automation",
+			"tagline": "One idea, every platform, automatically",
+			"description": "Turns one long-form idea into multi-platform content + scheduled posts automatically.",
+			"tags": ["AI", "Content", "Automation"],
+			"featured": true
+		},
+		{
+			"id": 2,
+			"name": "FeeCalc",
+			"category": "Creator Tools",
+			"tagline": "Price your work confidently",
+			"description": "A creator pricing tool: factoring marketplace fees, taxes, tips — so you charge confidently.",
+			"tags": ["SaaS", "Pricing", "Tools"],
+			"featured": true
+		},
+		{
+			"id": 3,
+			"name": "Interactive Checklist Wizard",
+			"category": "Productivity",
+			"tagline": "SOPs that guide, not gatekeep",
+			"description": "Converts static SOPs into shareable, interactive wizards with guided step paths.",
+			"tags": ["Workflow", "SOP", "Interactive"],
+			"featured": true
+		},
+		{
+			"id": 4,
+			"name": "AI Review Response Generator",
+			"category": "Business Tools",
+			"tagline": "On-brand replies, zero stress",
+			"description": "Helps businesses craft on-brand, compliant replies to reviews (Google / Yelp / Airbnb).",
+			"tags": ["AI", "Reviews", "Free"],
+			"featured": false
+		},
+		{
+			"id": 5,
+			"name": "Micro-SaaS in 30 Days",
+			"category": "Case Study",
+			"tagline": "From idea to first users",
+			"description": "Blog case study: Building and validating a micro-SaaS in 30 days with lean launch principles.",
+			"tags": ["Case Study", "Validation", "Launch"],
+			"featured": false
+		}
+	],
+	"stats": {
+		"projects": "15+",
+		"automations": "60+",
+		"uptime": "99.9%"
+	}
+}

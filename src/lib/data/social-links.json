@@ -1,0 +1,19 @@
+{
+	"links": [
+		{
+			"platform": "LinkedIn",
+			"url": "https://linkedin.com/in/chudinnorukam",
+			"icon": "linkedin"
+		},
+		{
+			"platform": "Twitter",
+			"url": "https://twitter.com/chudinnorukam",
+			"icon": "twitter"
+		},
+		{
+			"platform": "GitHub",
+			"url": "https://github.com/chudinnorukam",
+			"icon": "github"
+		}
+	]
+}

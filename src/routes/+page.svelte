@@ -1,22 +1,53 @@
 <script lang="ts">
-	// Home page - will be populated in Lab 2
+	import Hero from '$lib/components/Hero.svelte';
+	import About from '$lib/components/About.svelte';
+	import Experience from '$lib/components/Experience.svelte';
+	import Projects from '$lib/components/Projects.svelte';
+	import Benefits from '$lib/components/Benefits.svelte';
+	import Offer from '$lib/components/Offer.svelte';
+	import Contact from '$lib/components/Contact.svelte';
+
+	import type { SiteConfig, Copy, Projects as ProjectsType, Experience as ExperienceType } from '$lib/types/data';
+
+	// Import data with type assertions
+	import siteConfigData from '$lib/data/site-config.json';
+	import copyJsonData from '$lib/data/copy.json';
+	import projectsJsonData from '$lib/data/projects.json';
+	import experienceJsonData from '$lib/data/experience.json';
+
+	const siteConfig = siteConfigData as SiteConfig;
+	const copyData = copyJsonData as Copy;
+	const projectsData = projectsJsonData as ProjectsType;
+	const experienceData = experienceJsonData as ExperienceType;
 </script>
 
 <svelte:head>
-	<title>50 Agent-Ready Prompt & Workflow Templates – Solopreneur Edition</title>
-	<meta name="description" content="Stop prompting from scratch. Grab 50 ready-to-run templates built for solopreneurs." />
+	<title>{siteConfig.name} – {siteConfig.title}</title>
+	<meta name="description" content={siteConfig.tagline} />
+	<meta
+		name="keywords"
+		content="AI systems architect, prompt engineering, agent-based systems, Claude Code, n8n workflows, micro-SaaS, automation"
+	/>
+
+	<!-- Open Graph -->
+	<meta property="og:title" content="{siteConfig.name} – {siteConfig.title}" />
+	<meta property="og:description" content={siteConfig.tagline} />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={siteConfig.website} />
+
+	<!-- Twitter -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="{siteConfig.name} – {siteConfig.title}" />
+	<meta name="twitter:description" content={siteConfig.tagline} />
+
+	<!-- Canonical -->
+	<link rel="canonical" href={siteConfig.website} />
 </svelte:head>
 
-<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
-	<div class="text-center">
-		<h1 class="text-4xl font-bold text-slate-900 mb-4">
-			50 Agent-Ready Prompt & Workflow Templates
-		</h1>
-		<p class="text-xl text-slate-600">
-			Solopreneur Edition
-		</p>
-		<p class="mt-8 text-slate-500">
-			Lab 1 Setup Complete ✓
-		</p>
-	</div>
-</div>
+<Hero copy={copyData.hero} />
+<About config={siteConfig} stats={projectsData.stats} />
+<Experience timeline={experienceData.timeline} />
+<Projects projects={projectsData.projects} />
+<Benefits benefits={copyData.benefits} />
+<Offer leadMagnet={siteConfig.leadMagnet} />
+<Contact email={siteConfig.email} />

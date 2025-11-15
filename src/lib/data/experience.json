@@ -1,0 +1,30 @@
+{
+	"timeline": [
+		{
+			"id": 1,
+			"period": "Jul 2025 – Present",
+			"role": "AI Systems & Micro-SaaS Architect",
+			"company": "Freelance Developer",
+			"type": "work",
+			"description": "Architected autonomous AI agents using Cursor, n8n, Claude + custom pipelines. Built interactive web apps (checklist wizards, lead-gen funnels) with Next.js & Tailwind.",
+			"highlights": [
+				"Autonomous AI agent architecture",
+				"Interactive web apps with Next.js",
+				"n8n workflow automation"
+			]
+		},
+		{
+			"id": 2,
+			"period": "Jan 2023 – Aug 2025",
+			"role": "AI Prompt Engineer",
+			"company": "Self-Employed",
+			"type": "work",
+			"description": "Designed 60+ custom prompt systems for individuals (burnout recovery, neuro-divergent-friendly flows, journaling). Built Notion dashboards and GPT assistants.",
+			"highlights": [
+				"60+ custom prompt systems",
+				"Burnout recovery workflows",
+				"Notion dashboards & GPT assistants"
+			]
+		}
+	]
+}

@@ -1,0 +1,31 @@
+{
+	"categories": [
+		{
+			"name": "AI & Automation",
+			"skills": [
+				"Prompt & Agent Architecture",
+				"Autonomous AI Systems",
+				"Workflow Optimization",
+				"Recursive Training & Feedback Loops"
+			]
+		},
+		{
+			"name": "Development",
+			"skills": [
+				"Next.js & React",
+				"Tailwind CSS",
+				"Node.js",
+				"Full-Stack Integration"
+			]
+		},
+		{
+			"name": "Product & Strategy",
+			"skills": [
+				"Micro-SaaS Development",
+				"SEO & Content Strategy",
+				"Systems Thinking",
+				"Human-Aligned Automation"
+			]
+		}
+	]
+}
