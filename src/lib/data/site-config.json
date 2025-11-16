@@ -6,6 +6,11 @@
 	"uniqueEdge": "A trauma-informed, systems-thinking lens on micro-SaaS and autonomous workflows.",
 	"email": "contact@chudi-nnorukam.com",
 	"website": "https://chudi-nnorukam-portfolio.vercel.app/",
+	"social": {
+		"github": "https://github.com/chudinnorukam",
+		"linkedin": "https://linkedin.com/in/chudinnorukam",
+		"x": "https://twitter.com/chudinnorukam"
+	},
 	"leadMagnet": {
 		"title": "50 Agent-Ready Prompt & Workflow Templates",
 		"subtitle": "Solopreneur Edition",

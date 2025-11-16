@@ -1,0 +1,10 @@
+# robots.txt for Chudi Nnorukam Portfolio
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://chudi-nnorukam-portfolio.vercel.app/sitemap.xml
+
+# Block sensitive areas (if any in future)
+Disallow: /api/

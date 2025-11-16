@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Agent-Ready Prompt & Workflow Templates - Solopreneur Edition</title>
+    <style>
+        @page {
+            margin: 1in 0.875in;
+            size: letter;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #0a0a0a;
+            background: #ffffff;
+            font-size: 11pt;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 7.5in;
+            margin: 0 auto;
+        }
+
+        /* Cover Page */
+        .cover {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #ffffff;
+            page-break-after: always;
+            padding: 2in;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(59, 91, 219, 0.2);
+            border: 1px solid #3B5BDB;
+            border-radius: 20px;
+            font-size: 9pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            color: #5C7CFF;
+        }
+
+        .cover h1 {
+            font-size: 42pt;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .cover .subtitle {
+            font-size: 16pt;
+            color: #a3a3a3;
+            margin-bottom: 48px;
+            font-weight: 400;
+        }
+
+        .cover .author {
+            margin-top: 64px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cover .author-name {
+            font-size: 12pt;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .cover .author-title {
+            font-size: 10pt;
+            color: #737373;
+        }
+
+        .cover .author-url {
+            font-size: 10pt;
+            color: #3B5BDB;
+            margin-top: 8px;
+        }
+
+        /* Content Pages */
+        .content-page {
+            padding: 48px 0;
+        }
+
+        h1 {
+            font-size: 24pt;
+            font-weight: 700;
+            margin: 40px 0 20px 0;
+            color: #0a0a0a;
+            border-bottom: 3px solid #3B5BDB;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 18pt;
+            font-weight: 700;
+            margin: 32px 0 16px 0;
+            color: #0a0a0a;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 12pt;
+            font-weight: 600;
+            margin: 24px 0 10px 0;
+            color: #3B5BDB;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            font-size: 11pt;
+            font-weight: 600;
+            margin: 16px 0 8px 0;
+            color: #0a0a0a;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        strong {
+            font-weight: 600;
+            color: #0a0a0a;
+        }
+
+        code {
+            font-family: 'IBM Plex Mono', 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 9pt;
+            color: #3B5BDB;
+        }
+
+        /* Placeholder highlighting in code blocks */
+        pre code {
+            color: #0a0a0a;
+        }
+
+        /* Style for [PLACEHOLDER] text - using CSS pseudo-element technique won't work, so we keep styling subtle */
+
+        pre {
+            background: #f8f8f8;
+            border-left: 4px solid #3B5BDB;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 4px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 9.5pt;
+            line-height: 1.5;
+            color: #0a0a0a;
+            font-weight: 400;
+        }
+
+        ul, ol {
+            margin: 12px 0 12px 24px;
+        }
+
+        li {
+            margin-bottom: 6px;
+            font-weight: 400;
+        }
+
+        .framework-box {
+            background: #fafafa;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 14px 0;
+            page-break-inside: avoid;
+        }
+
+        .framework-box h3 {
+            margin-top: 0;
+        }
+
+        .technique-card {
+            background: #ffffff;
+            border: 2px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        .technique-card h4 {
+            margin-top: 0;
+            color: #3B5BDB;
+        }
+
+        .prompt-template {
+            background: #f9fafb;
+            border-left: 5px solid #8D9D74;
+            padding: 16px;
+            margin: 14px 0;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #3B5BDB 0%, #5C7CFF 100%);
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 20px 0 10px 0;
+            page-break-after: avoid;
+        }
+
+        .category-header h2 {
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .next-steps {
+            background: #fafafa;
+            border: 2px solid #3B5BDB;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 32px 0;
+            page-break-inside: avoid;
+        }
+
+        .next-steps h2 {
+            margin-top: 0;
+            color: #3B5BDB;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid #e5e5e5;
+            margin-top: 48px;
+            font-size: 9pt;
+            color: #737373;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: #fafafa;
+            border: 2px solid #3B5BDB;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
+            page-break-inside: avoid;
+        }
+
+        .toc h2 {
+            margin-top: 0;
+            color: #3B5BDB;
+            border-bottom: 2px solid #e5e5e5;
+            padding-bottom: 12px;
+        }
+
+        .toc-section {
+            margin: 16px 0;
+        }
+
+        .toc-category {
+            font-weight: 600;
+            color: #3B5BDB;
+            margin: 12px 0 8px 0;
+            font-size: 11pt;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            margin-left: 16px;
+            font-size: 10pt;
+            border-bottom: 1px dotted #e5e5e5;
+        }
+
+        .toc-item a {
+            color: #0a0a0a;
+            text-decoration: none;
+        }
+
+        .toc-item a:hover {
+            color: #3B5BDB;
+        }
+
+        /* Prompt Numbers */
+        .prompt-number {
+            display: inline-block;
+            background: #3B5BDB;
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 9pt;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        /* Page Counter (for print) */
+        @page {
+            @bottom-right {
+                content: "Page " counter(page);
+                font-size: 9pt;
+                color: #737373;
+            }
+        }
+
+        /* Before/After Comparison */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 24px 0;
+            page-break-inside: avoid;
+        }
+
+        .comparison-box {
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .comparison-bad {
+            border-color: #dc2626;
+            background: #fee2e2;
+        }
+
+        .comparison-good {
+            border-color: #16a34a;
+            background: #dcfce7;
+        }
+
+        .comparison-label {
+            font-weight: 600;
+            font-size: 10pt;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-bad .comparison-label {
+            color: #dc2626;
+        }
+
+        .comparison-good .comparison-label {
+            color: #16a34a;
+        }
+
+        .comparison-box pre {
+            margin: 0;
+            background: #ffffff;
+            font-size: 9pt;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover">
+        <div class="cover-badge">Solopreneur Edition</div>
+        <h1>50 Agent-Ready<br>Prompt & Workflow<br>Templates</h1>
+        <div class="subtitle">Stop guessing. Start prompting like a pro.</div>
+
+        <div class="author">
+            <div class="author-name">Built by Chudi Nnorukam</div>
+            <div class="author-title">AI Systems Architect | Helping solopreneurs automate without chaos</div>
+            <div class="author-url">https://chudi-nnorukam-portfolio.vercel.app/</div>
+        </div>
+    </div>
+
+    <!-- Content Pages -->
+    <div class="container content-page">
+        <div class="toc">
+            <h2>Table of Contents</h2>
+
+            <div class="toc-section">
+                <div class="toc-item"><a href="#quick-start">Quick Start: Your First 60 Seconds</a></div>
+                <div class="toc-item"><a href="#how-to-use">How to Use This Guide</a></div>
+                <div class="toc-item"><a href="#framework">The RTT Framework (Role-Task-Tone)</a></div>
+                <div class="toc-item"><a href="#techniques">Top 5 Prompting Techniques</a></div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-category">Content Creation (10 prompts)</div>
+                <div class="toc-item"><a href="#prompt-1">1. Blog Post Outline Generator</a></div>
+                <div class="toc-item"><a href="#prompt-2">2. LinkedIn Post Formula</a></div>
+                <div class="toc-item"><a href="#prompt-3">3. Email Subject Line A/B Test</a></div>
+                <div class="toc-item"><a href="#prompt-4">4. Tweet Thread Generator</a></div>
+                <div class="toc-item"><a href="#prompt-5">5. Content Repurposing Map</a></div>
+                <div class="toc-item"><a href="#prompt-6">6. SEO Meta Description Writer</a></div>
+                <div class="toc-item"><a href="#prompt-7">7. Value Proposition Refiner</a></div>
+                <div class="toc-item"><a href="#prompt-8">8. Headline Formula Generator</a></div>
+                <div class="toc-item"><a href="#prompt-9">9. Storytelling Arc Builder</a></div>
+                <div class="toc-item"><a href="#prompt-10">10. Cold Email Personalization</a></div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-category">Business & Strategy (10 prompts)</div>
+                <div class="toc-item"><a href="#prompt-11">11. Lean Business Model Canvas</a></div>
+                <div class="toc-item"><a href="#prompt-12">12. Competitor Analysis Template</a></div>
+                <div class="toc-item"><a href="#prompt-13">13. Feature Prioritization Matrix</a></div>
+                <div class="toc-item"><a href="#prompt-14">14. Pricing Strategy Calculator</a></div>
+                <div class="toc-item"><a href="#prompt-15">15. Customer Persona Builder</a></div>
+                <div class="toc-item"><a href="#prompt-16">16. SWOT Analysis Generator</a></div>
+                <div class="toc-item"><a href="#prompt-17">17. Go-to-Market Strategy Outline</a></div>
+                <div class="toc-item"><a href="#prompt-18">18. Revenue Model Designer</a></div>
+                <div class="toc-item"><a href="#prompt-19">19. Quarterly OKR Template</a></div>
+                <div class="toc-item"><a href="#prompt-20">20. Pitch Deck Narrative</a></div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-category">Technical & Development (10 prompts)</div>
+                <div class="toc-item"><a href="#prompt-21">21. Onboarding Email Sequence</a></div>
+                <div class="toc-item"><a href="#prompt-22">22. QBR Talking Points</a></div>
+                <div class="toc-item"><a href="#prompt-23">23. Meeting Follow-Up Email</a></div>
+                <div class="toc-item"><a href="#prompt-24">24. Project Status Update</a></div>
+                <div class="toc-item"><a href="#prompt-25">25. Performance Review Prep</a></div>
+                <div class="toc-item"><a href="#prompt-26">26. Tech Stack Recommender</a></div>
+                <div class="toc-item"><a href="#prompt-27">27. Performance Optimization Audit</a></div>
+                <div class="toc-item"><a href="#prompt-28">28. Security Checklist for Web Apps</a></div>
+                <div class="toc-item"><a href="#prompt-29">29. Job Description Writer</a></div>
+                <div class="toc-item"><a href="#prompt-30">30. Interview Question Generator</a></div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-category">Productivity & Automation (10 prompts)</div>
+                <div class="toc-item"><a href="#prompt-31">31. Daily Task Prioritizer</a></div>
+                <div class="toc-item"><a href="#prompt-32">32. Meeting Agenda Generator</a></div>
+                <div class="toc-item"><a href="#prompt-33">33. Email Automation Template</a></div>
+                <div class="toc-item"><a href="#prompt-34">34. SOP Writer</a></div>
+                <div class="toc-item"><a href="#prompt-35">35. Workflow Automation Mapper</a></div>
+                <div class="toc-item"><a href="#prompt-36">36. Focus Block Scheduler</a></div>
+                <div class="toc-item"><a href="#prompt-37">37. Decision-Making Framework</a></div>
+                <div class="toc-item"><a href="#prompt-38">38. Habit Tracker Template</a></div>
+                <div class="toc-item"><a href="#prompt-39">39. Batch Processing Checklist</a></div>
+                <div class="toc-item"><a href="#prompt-40">40. Weekly Review Template</a></div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-category">AI & Automation (10 prompts)</div>
+                <div class="toc-item"><a href="#prompt-41">41. AI Agent Workflow Designer</a></div>
+                <div class="toc-item"><a href="#prompt-42">42. Prompt Chain Builder</a></div>
+                <div class="toc-item"><a href="#prompt-43">43. Budget Variance Explainer</a></div>
+                <div class="toc-item"><a href="#prompt-44">44. AI Tool Comparison</a></div>
+                <div class="toc-item"><a href="#prompt-45">45. Competitive Battle Card</a></div>
+                <div class="toc-item"><a href="#prompt-46">46. Customer Objection Response</a></div>
+                <div class="toc-item"><a href="#prompt-47">47. Chatbot Conversation Flow</a></div>
+                <div class="toc-item"><a href="#prompt-48">48. AI Evaluation Rubric</a></div>
+                <div class="toc-item"><a href="#prompt-49">49. Prompt Library Organizer</a></div>
+                <div class="toc-item"><a href="#prompt-50">50. AI Integration Roadmap</a></div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h1 id="quick-start">Quick Start: Your First Prompt in 60 Seconds</h1>
+
+        <p><strong>New to AI prompts? Start here.</strong></p>
+
+        <div class="framework-box">
+            <h3 style="margin-top: 0;">Step 1: Copy This Into ChatGPT or Claude</h3>
+            <pre><code>[ROLE] You are a helpful assistant.
+[TASK] Write a professional email to [WHO] about [WHAT].
+[TONE] Friendly, 3-4 sentences.</code></pre>
+        </div>
+
+        <p><strong>Step 2: Make It Yours</strong></p>
+        <p>Replace [WHO] and [WHAT] with your real need.</p>
+        <p><strong>Example:</strong> "Write a professional email to my manager about requesting next Friday off."</p>
+
+        <p><strong>Step 3: Refine It (The Secret Sauce)</strong></p>
+        <p>Not perfect? Add a follow-up:</p>
+        <ul>
+            <li>"Make it more casual"</li>
+            <li>"Shorten to 2 sentences"</li>
+            <li>"Add a thank you at the end"</li>
+        </ul>
+
+        <p><strong>Step 4: Pick Your Section</strong></p>
+        <p>Now you're ready for the profession-specific prompts below. Pick the category that matches your job and try one prompt. That's it.</p>
+
+        <div class="next-steps" style="margin: 24px 0;">
+            <p><strong>Works with any AI:</strong> These prompts work with ChatGPT, Claude, and other modern AI tools. No special adjustments needed.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h1 id="how-to-use">How to Use This Guide</h1>
+
+        <p><strong>Stop treating AI like a search engine. Start treating it like a creative director.</strong></p>
+
+        <p>Most people fail at prompting because they:</p>
+        <ol>
+            <li>Ask vague questions ("Make this better")</li>
+            <li>Skip context ("Write a blog post")</li>
+            <li>Expect mind-reading ("You know what I mean")</li>
+        </ol>
+
+        <p>This guide gives you <strong>copy-paste templates</strong> that work across ChatGPT, Claude, and Claude Code. No theory. Just patterns that produce results.</p>
+
+        <div class="page-break"></div>
+
+        <h1 id="framework">The RTT Framework: Your Prompt Blueprint</h1>
+
+        <p><strong>Start here:</strong> The RTT Framework (Role-Task-Tone) is the simplest way to get great AI outputs. Master these 3 parts first.</p>
+
+        <div class="framework-box">
+            <h3 style="margin-top: 0;">Simple Version (RTT - Start Here)</h3>
+            <pre><code>[ROLE] You are a [specific expertise]
+[TASK] Your job: [clear, specific action]
+[TONE] Deliver it: [style, format, length]</code></pre>
+        </div>
+
+        <p><strong>RTT Example:</strong></p>
+        <div class="prompt-template">
+            <pre><code>[ROLE] You are a copywriter for SaaS companies.
+[TASK] Write 3 headlines for a restaurant shift scheduling tool.
+[TONE] Benefit-driven, 8-12 words each, no jargon.</code></pre>
+        </div>
+
+        <p><strong>Level up:</strong> Add Context and Constraints for more control (5-Part Framework):</p>
+
+        <div class="framework-box">
+            <h3 style="margin-top: 0;">Advanced Version (Add Context + Constraints)</h3>
+            <pre><code>[ROLE] You are a [specific expertise]
+[CONTEXT] Here's what you need to know: [relevant background]
+[TASK] Your job: [clear, specific action]
+[TONE] Deliver it: [style, format, length]
+[CONSTRAINTS] Rules: [what to avoid, limits, standards]</code></pre>
+        </div>
+
+        <p><strong>Advanced Example:</strong></p>
+        <div class="prompt-template">
+            <pre><code>[ROLE] You are a conversion copywriter specializing in SaaS landing pages.
+[CONTEXT] I'm selling a shift scheduling tool for small restaurants. Target: owners with 5-20 employees who use pen and paper.
+[TASK] Write 3 headline variations for the hero section.
+[TONE] Benefit-driven, 8-12 words each, avoid jargon.
+[CONSTRAINTS] Don't use: "revolutionize," "game-changer," "cutting-edge." Focus on time saved and stress reduced.</code></pre>
+        </div>
+
+        <p style="margin-top: 20px;"><em>Tip: All 50 prompts in this guide work with the RTT framework. Start simple, add complexity only when needed.</em></p>
+
+        <h2>Before vs. After: See the Difference</h2>
+        <p>Here's what the 5-part framework looks like in action:</p>
+
+        <div class="comparison-grid">
+            <div class="comparison-box comparison-bad">
+                <div class="comparison-label">❌ Vague Prompt (Low Quality Output)</div>
+                <pre><code>Write a blog post about productivity</code></pre>
+            </div>
+
+            <div class="comparison-box comparison-good">
+                <div class="comparison-label">✅ Structured Prompt (High Quality Output)</div>
+                <pre><code>[ROLE] You are a productivity coach for remote workers
+
+[CONTEXT] Writing for solopreneurs who struggle with time management. They have no team, endless tasks, and feel overwhelmed.
+
+[TASK] Write a 500-word blog post on the Eisenhower Matrix
+
+[FORMAT]
+- Intro: Hook with a relatable problem
+- Body: Explain the 4 quadrants with examples
+- Conclusion: 3 action steps they can take today
+
+[CONSTRAINTS]
+- No generic advice ("just prioritize better")
+- Include 1 real-world scenario
+- Conversational tone, avoid corporate jargon</code></pre>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h1 id="techniques">Top 5 Prompting Techniques</h1>
+
+        <p style="margin-bottom: 20px;"><em>For beginners: Start with #1 and #2. These will take you far.</em></p>
+
+        <div class="technique-card">
+            <h4>1. Step-by-Step Thinking (Chain of Thought)</h4>
+            <p>Ask the AI to show its work, like a math teacher explaining a problem.</p>
+            <p><strong>Magic phrase:</strong> "Let's think step by step" or "Walk me through your reasoning"</p>
+            <p><strong>When to use:</strong> Complex decisions, debugging, analysis</p>
+        </div>
+
+        <div class="technique-card">
+            <h4>2. Show Examples First (Few-Shot Learning)</h4>
+            <p>Give 2-3 examples of what you want, then ask for more. The AI learns your pattern.</p>
+            <p><strong>Pattern:</strong></p>
+            <pre><code>Here are 3 examples of X:
+1. [Example 1]
+2. [Example 2]
+3. [Example 3]
+
+Now create 5 more like these.</code></pre>
+        </div>
+
+        <div class="technique-card">
+            <h4>3. Organize Complex Prompts (Structured Prompts)</h4>
+            <p>Break complicated requests into sections. The RTT framework does this for you.</p>
+            <p><strong>When to use:</strong> Multi-step tasks, complex analysis, working with lots of data</p>
+            <p><strong>Tip:</strong> You've already seen this in action—it's the [ROLE][TASK][TONE] format from the framework section.</p>
+        </div>
+
+        <div class="technique-card">
+            <h4>4. Start Broad, Then Narrow (Iterative Refinement)</h4>
+            <p>Don't expect perfection on the first try. Add follow-ups to dial it in.</p>
+            <p><strong>Pattern:</strong></p>
+            <pre><code>User: "Draft a product description"
+AI: [Gives generic output]
+User: "Make it 50 words, focus on time savings, conversational tone"
+AI: [Better output]</code></pre>
+        </div>
+
+        <div class="technique-card">
+            <h4>5. Tell It What NOT to Do (Negative Constraints)</h4>
+            <p>Sometimes it's easier to say what you don't want.</p>
+            <p><strong>Pattern:</strong></p>
+            <pre><code>Write a cold email. Don't:
+- Use "I hope this email finds you well"
+- Mention "synergies" or "touching base"
+- Exceed 75 words</code></pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h1>50 Ready-to-Run Prompts</h1>
+
+        <!-- Category 1: Content Creation -->
+        <div class="category-header">
+            <h2>Category 1: Content Creation (10 prompts)</h2>
+        </div>
+
+        <h3 id="prompt-1"><span class="prompt-number">#1</span> Blog Post Outline Generator</h3>
+        <div class="prompt-template">
+            <pre><code>You are a content strategist for B2B SaaS companies.
+
+Create a detailed outline for a blog post titled "[YOUR TITLE]".
+
+Target audience: [YOUR AUDIENCE]
+Word count: [TARGET LENGTH]
+Primary keyword: [YOUR KEYWORD]
+
+Structure:
+- Intro hook (1 para)
+- 5-7 H2 sections with bullet points
+- Conclusion with CTA
+
+Tone: Conversational but authoritative. No fluff.</code></pre>
+        </div>
+
+        <h3 id="prompt-2"><span class="prompt-number">#2</span> LinkedIn Post Formula</h3>
+        <div class="prompt-template">
+            <pre><code>Write a LinkedIn post about [TOPIC] using this structure:
+
+1. Hook (1 line that stops the scroll)
+2. Story or insight (3-4 lines)
+3. Lesson or takeaway (2-3 lines)
+4. Call to action (1 line)
+
+Length: 100-150 words
+Tone: Grounded, slightly ironic, human
+Avoid: Hype words, hashtag spam, emoji overload</code></pre>
+        </div>
+
+        <h3 id="prompt-3"><span class="prompt-number">#3</span> Email Subject Line A/B Test</h3>
+        <div class="prompt-template">
+            <pre><code>Generate 10 email subject lines for [EMAIL PURPOSE].
+
+Context: [AUDIENCE + GOAL]
+
+Variations:
+- 3 curiosity-driven
+- 3 benefit-driven
+- 2 urgency-driven
+- 2 personalization-driven
+
+Keep under 50 characters. No clickbait.</code></pre>
+        </div>
+
+        <h3 id="prompt-4"><span class="prompt-number">#4</span> Tweet Thread Generator</h3>
+        <div class="prompt-template">
+            <pre><code>Turn this idea into a 5-tweet thread:
+
+[YOUR CORE IDEA]
+
+Rules:
+- Tweet 1: Hook (contrarian or surprising)
+- Tweets 2-4: Explain the idea with examples
+- Tweet 5: Takeaway + CTA
+
+Each tweet: 200-280 characters
+Tone: Clear, punchy, no jargon</code></pre>
+        </div>
+
+        <h3 id="prompt-5"><span class="prompt-number">#5</span> Content Repurposing Map</h3>
+        <div class="prompt-template">
+            <pre><code>I have this [BLOG POST / VIDEO / PODCAST EPISODE]:
+
+[PASTE CONTENT OR SUMMARY]
+
+Break it into:
+- 3 LinkedIn posts
+- 5 tweets
+- 2 email newsletter ideas
+- 1 carousel topic
+
+For each, give the angle and key talking points.</code></pre>
+        </div>
+
+        <h3 id="prompt-6"><span class="prompt-number">#6</span> SEO Meta Description Writer</h3>
+        <div class="prompt-template">
+            <pre><code>Write 3 meta description variations for this page:
+
+Page title: [YOUR TITLE]
+Target keyword: [KEYWORD]
+Page purpose: [WHAT IT'S ABOUT]
+
+Each description:
+- 140-155 characters
+- Include keyword naturally
+- Actionable language
+- No generic phrases</code></pre>
+        </div>
+
+        <h3 id="prompt-7"><span class="prompt-number">#7</span> Value Proposition Refiner</h3>
+        <div class="prompt-template">
+            <pre><code>Here's my current value proposition:
+
+"[YOUR CURRENT VALUE PROP]"
+
+Audit it for:
+1. Clarity (is it immediately understandable?)
+2. Specificity (quantify the benefit)
+3. Differentiation (what makes it unique?)
+
+Then rewrite 3 stronger versions.</code></pre>
+        </div>
+
+        <h3 id="prompt-8"><span class="prompt-number">#8</span> Headline Formula Generator</h3>
+        <div class="prompt-template">
+            <pre><code>Create 10 headlines for [PRODUCT/SERVICE] using these formulas:
+
+1. How to [BENEFIT] without [PAIN POINT]
+2. The [ADJECTIVE] way to [OUTCOME]
+3. [NUMBER] [THINGS] that [RESULT]
+4. Stop [BAD THING]. Start [GOOD THING].
+5. [OUTCOME] in [TIMEFRAME] (even if [OBJECTION])
+
+Product: [DESCRIBE YOUR PRODUCT]
+Target: [YOUR AUDIENCE]</code></pre>
+        </div>
+
+        <h3 id="prompt-9"><span class="prompt-number">#9</span> Storytelling Arc Builder</h3>
+        <div class="prompt-template">
+            <pre><code>Help me structure a story about [TOPIC] for [AUDIENCE].
+
+Use this arc:
+1. Before state (what was wrong)
+2. Catalyst (what changed)
+3. Struggle (obstacles faced)
+4. Breakthrough (aha moment)
+5. After state (transformation)
+6. Lesson (takeaway for reader)
+
+Keep it under 300 words.</code></pre>
+        </div>
+
+        <h3 id="prompt-10"><span class="prompt-number">#10</span> Cold Email Personalization</h3>
+        <div class="prompt-template">
+            <pre><code>Write a cold email to [TARGET PERSON / COMPANY].
+
+Research (paste relevant info): [LINKEDIN BIO / RECENT POST / NEWS]
+
+Structure:
+- Line 1: Specific observation about them
+- Line 2-3: Why it matters + your offer
+- Line 4: Low-friction CTA
+
+Max 75 words. No generic intros.</code></pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Category 2: Business & Strategy -->
+        <div class="category-header">
+            <h2>Category 2: Business & Strategy (10 prompts)</h2>
+        </div>
+
+        <h3 id="prompt-11"><span class="prompt-number">#11</span> Lean Business Model Canvas</h3>
+        <div class="prompt-template">
+            <pre><code>Help me map out a Lean Canvas for this idea:
+
+[DESCRIBE YOUR BUSINESS IDEA]
+
+Fill in:
+1. Problem (top 3 customer pains)
+2. Solution (top 3 features)
+3. Unique Value Prop (in 1 sentence)
+4. Unfair Advantage (what can't be copied)
+5. Customer Segments (who specifically)
+6. Channels (how to reach them)
+7. Revenue Streams (how you get paid)
+8. Cost Structure (what you spend on)
+9. Key Metrics (what to track)
+
+Keep each section to 2-3 bullet points.</code></pre>
+        </div>
+
+        <h3 id="prompt-12"><span class="prompt-number">#12</span> Competitor Analysis Template</h3>
+        <div class="prompt-template">
+            <pre><code>Analyze [COMPETITOR NAME] as if you're doing market research.
+
+Website: [URL]
+
+Focus on:
+1. Value proposition (what they promise)
+2. Pricing strategy (what they charge)
+3. Target audience (who they serve)
+4. Messaging gaps (what they miss)
+5. Differentiation opportunity (where we can win)
+
+Format: Table with clear comparisons.</code></pre>
+        </div>
+
+        <h3 id="prompt-13"><span class="prompt-number">#13</span> Feature Prioritization Matrix</h3>
+        <div class="prompt-template">
+            <pre><code>I have these feature ideas for [PRODUCT]:
+
+[LIST FEATURES]
+
+Score each on:
+- Customer impact (1-10)
+- Revenue potential (1-10)
+- Implementation effort (1-10, reverse score)
+
+Calculate priority score: (Impact + Revenue) / Effort
+
+Rank them and recommend top 3 to build first.</code></pre>
+        </div>
+
+        <h3 id="prompt-14"><span class="prompt-number">#14</span> Pricing Strategy Calculator</h3>
+        <div class="prompt-template">
+            <pre><code>Help me price [PRODUCT/SERVICE].
+
+Inputs:
+- Cost to deliver: $[X]
+- Target profit margin: [Y]%
+- Competitor pricing: $[Z]
+- Perceived value: [HIGH/MEDIUM/LOW]
+
+Suggest:
+1. Cost-plus price
+2. Value-based price
+3. Competitor-anchored price
+4. Recommended price with rationale</code></pre>
+        </div>
+
+        <h3 id="prompt-15"><span class="prompt-number">#15</span> Customer Persona Builder</h3>
+        <div class="prompt-template">
+            <pre><code>Create a detailed persona for [PRODUCT/SERVICE].
+
+Based on:
+- Industry: [YOUR INDUSTRY]
+- Problem solved: [MAIN PAIN POINT]
+- Budget range: [PRICE POINT]
+
+Include:
+- Demographics (age, role, company size)
+- Goals (what they want to achieve)
+- Challenges (what blocks them)
+- Buying triggers (what makes them purchase)
+- Objections (why they'd say no)
+
+Write as a narrative, not bullets.</code></pre>
+        </div>
+
+        <h3 id="prompt-16"><span class="prompt-number">#16</span> SWOT Analysis Generator</h3>
+        <div class="prompt-template">
+            <pre><code>Run a SWOT analysis for [BUSINESS/PROJECT]:
+
+Context: [BRIEF BACKGROUND]
+
+Structure:
+- Strengths: Internal advantages
+- Weaknesses: Internal limitations
+- Opportunities: External factors to exploit
+- Threats: External risks
+
+For each quadrant, list 3-5 items with brief explanations.</code></pre>
+        </div>
+
+        <h3 id="prompt-17"><span class="prompt-number">#17</span> Go-to-Market Strategy Outline</h3>
+        <div class="prompt-template">
+            <pre><code>Design a GTM strategy for launching [PRODUCT].
+
+Target: [AUDIENCE]
+Budget: [AMOUNT]
+Timeline: [LAUNCH DATE]
+
+Cover:
+1. Positioning (how we differentiate)
+2. Channels (where to reach them)
+3. Messaging (what we say)
+4. Milestones (key dates)
+5. Success metrics (how we measure)
+
+Keep it actionable, not theoretical.</code></pre>
+        </div>
+
+        <h3 id="prompt-18"><span class="prompt-number">#18</span> Revenue Model Designer</h3>
+        <div class="prompt-template">
+            <pre><code>I'm building [PRODUCT/SERVICE].
+
+Evaluate these revenue models:
+1. One-time purchase
+2. Subscription (monthly/annual)
+3. Freemium + upsell
+4. Usage-based pricing
+5. Tiered pricing
+
+For each, list:
+- Pros
+- Cons
+- Best fit for [MY AUDIENCE]
+
+Recommend the top option with reasoning.</code></pre>
+        </div>
+
+        <h3 id="prompt-19"><span class="prompt-number">#19</span> Quarterly OKR Template</h3>
+        <div class="prompt-template">
+            <pre><code>Help me set OKRs for Q[X] [YEAR].
+
+Business: [BRIEF DESCRIPTION]
+Priority: [WHAT MATTERS MOST THIS QUARTER]
+
+Structure:
+- Objective 1: [Big goal]
+  - KR 1: [Measurable outcome]
+  - KR 2: [Measurable outcome]
+  - KR 3: [Measurable outcome]
+
+Create 3 objectives with 3 KRs each.
+Make them ambitious but achievable.</code></pre>
+        </div>
+
+        <h3 id="prompt-20"><span class="prompt-number">#20</span> Pitch Deck Narrative</h3>
+        <div class="prompt-template">
+            <pre><code>Write a 10-slide pitch deck narrative for [STARTUP/PROJECT].
+
+Context:
+- Problem: [WHAT'S BROKEN]
+- Solution: [WHAT YOU BUILT]
+- Market: [WHO NEEDS IT]
+- Traction: [PROOF IT WORKS]
+
+Slides:
+1. Hook
+2. Problem
+3. Solution
+4. How it works
+5. Market size
+6. Business model
+7. Traction
+8. Competition
+9. Team
+10. Ask
+
+Keep each slide to 2-3 sentences max.</code></pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Category 3: Technical & Development -->
+        <div class="category-header">
+            <h2>Category 3: Technical & Development (10 prompts)</h2>
+        </div>
+
+        <h3 id="prompt-21"><span class="prompt-number">#21</span> Onboarding Email Sequence</h3>
+        <div class="prompt-template">
+            <pre><code>Create a 5-email onboarding sequence for new customers of [PRODUCT/SERVICE].
+
+Customer profile: [WHO THEY ARE]
+Product: [WHAT YOU OFFER]
+Goal: [WHAT SUCCESS LOOKS LIKE]
+
+Structure each email:
+- Email 1 (Day 0): Welcome + first steps
+- Email 2 (Day 2): Quick win tutorial
+- Email 3 (Day 5): Common mistakes to avoid
+- Email 4 (Day 7): Advanced feature highlight
+- Email 5 (Day 14): Check-in + resource hub
+
+For each: Subject line, 150-200 word body, clear CTA.
+Tone: Helpful, not salesy.</code></pre>
+        </div>
+
+        <h3 id="prompt-22"><span class="prompt-number">#22</span> QBR Talking Points</h3>
+        <div class="prompt-template">
+            <pre><code>Prepare talking points for a Quarterly Business Review with [CLIENT/CUSTOMER].
+
+Account info:
+- Company: [CLIENT NAME]
+- Product usage: [BRIEF SUMMARY]
+- Key stakeholders: [WHO ATTENDS]
+- Last quarter goals: [WHAT THEY WANTED]
+
+Create an agenda covering:
+1. Wins (quantified results this quarter)
+2. Challenges (what didn't work, how we're addressing)
+3. Product updates (new features they'll care about)
+4. Next quarter goals (3-5 objectives)
+5. Open discussion topics
+
+For each section: 3-5 bullet points, data-driven where possible.
+Tone: Collaborative, focused on their success.</code></pre>
+        </div>
+
+        <h3 id="prompt-23"><span class="prompt-number">#23</span> Meeting Follow-Up Email</h3>
+        <div class="prompt-template">
+            <pre><code>Write a follow-up email after a meeting about [MEETING TOPIC].
+
+Meeting details:
+- Attendees: [WHO WAS THERE]
+- Purpose: [WHAT WE DISCUSSED]
+- Date: [WHEN IT HAPPENED]
+
+Include:
+1. Thank you for time
+2. Key decisions made (3-5 bullets)
+3. Action items with owners and deadlines
+4. Next steps
+5. Optional: Open questions that need resolution
+
+Length: 200-300 words
+Tone: Professional, action-oriented, clear ownership</code></pre>
+        </div>
+
+        <h3 id="prompt-24"><span class="prompt-number">#24</span> Project Status Update</h3>
+        <div class="prompt-template">
+            <pre><code>Create a project status update for [PROJECT NAME].
+
+Project context:
+- Timeline: [START - END DATES]
+- Team: [WHO'S INVOLVED]
+- Goal: [WHAT WE'RE BUILDING]
+
+Cover:
+1. Progress this week (completed milestones)
+2. What's in progress (current focus)
+3. What's next (upcoming milestones)
+4. Blockers (what's slowing us down, if any)
+5. Risks (potential issues on the horizon)
+6. Asks (what you need from stakeholders)
+
+Format: Concise bullets, quantify progress (%, tasks done, etc.)
+Audience: [STAKEHOLDERS / EXECS / TEAM]
+Tone: Transparent, proactive, focused on solutions</code></pre>
+        </div>
+
+        <h3 id="prompt-25"><span class="prompt-number">#25</span> Performance Review Prep</h3>
+        <div class="prompt-template">
+            <pre><code>Help me prepare for my performance review.
+
+Role: [YOUR JOB TITLE]
+Review period: [TIME FRAME]
+Manager: [WHO'S REVIEWING YOU]
+
+Create a self-assessment covering:
+1. Key accomplishments (3-5 wins with quantified impact)
+2. Skills developed (what you learned)
+3. Challenges overcome (problems solved)
+4. Areas for growth (honest self-reflection)
+5. Goals for next period (3-5 specific objectives)
+6. Support needed (what would help you succeed)
+
+For each accomplishment, use: "I [ACTION] which resulted in [IMPACT]"
+Tone: Confident but humble, data-driven where possible</code></pre>
+        </div>
+
+        <h3 id="prompt-26"><span class="prompt-number">#26</span> Tech Stack Recommender</h3>
+        <div class="prompt-template">
+            <pre><code>I'm building [PROJECT DESCRIPTION].
+
+Requirements:
+- User count: [EXPECTED USERS]
+- Budget: [AMOUNT]
+- Team size: [NUMBER]
+- Timeline: [LAUNCH DATE]
+
+Recommend:
+1. Frontend framework
+2. Backend framework
+3. Database
+4. Hosting platform
+5. Third-party services
+
+Justify each choice with pros/cons.</code></pre>
+        </div>
+
+        <h3 id="prompt-27"><span class="prompt-number">#27</span> Performance Optimization Audit</h3>
+        <div class="prompt-template">
+            <pre><code>Audit this [WEBSITE/APP] for performance issues:
+
+URL: [YOUR URL]
+
+Focus on:
+1. Page load time
+2. Asset sizes (images, JS, CSS)
+3. Render-blocking resources
+4. Caching strategy
+5. Mobile performance
+
+Suggest 5 quick wins to improve speed.</code></pre>
+        </div>
+
+        <h3 id="prompt-28"><span class="prompt-number">#28</span> Security Checklist for Web Apps</h3>
+        <div class="prompt-template">
+            <pre><code>I'm launching [WEB APP].
+
+Create a security checklist covering:
+
+1. Authentication (password rules, MFA)
+2. Authorization (role-based access)
+3. Data protection (encryption at rest/in transit)
+4. Input validation (XSS, SQL injection)
+5. API security (rate limiting, CORS)
+6. Monitoring (logging, alerts)
+
+For each, mark: [IMPLEMENTED / PLANNED / NOT APPLICABLE]</code></pre>
+        </div>
+
+        <h3 id="prompt-29"><span class="prompt-number">#29</span> Job Description Writer</h3>
+        <div class="prompt-template">
+            <pre><code>Write a job description for a [JOB TITLE] role.
+
+Company: [YOUR COMPANY]
+Team: [DEPARTMENT/TEAM]
+Level: [JUNIOR/MID/SENIOR]
+
+Include:
+1. Role overview (2-3 sentences on what they'll do)
+2. Key responsibilities (5-7 bullets)
+3. Required qualifications (must-haves)
+4. Preferred qualifications (nice-to-haves)
+5. What success looks like (first 90 days)
+6. Why join (team culture, growth opportunity)
+
+Tone: Inclusive, clear expectations, no jargon overload
+Length: 300-400 words</code></pre>
+        </div>
+
+        <h3 id="prompt-30"><span class="prompt-number">#30</span> Interview Question Generator</h3>
+        <div class="prompt-template">
+            <pre><code>Generate interview questions for a [JOB TITLE] candidate.
+
+Role: [WHAT THEY'LL DO]
+Level: [JUNIOR/MID/SENIOR]
+Skills to assess: [KEY COMPETENCIES]
+
+Create 15 questions across:
+1. Technical skills (5 questions - role-specific expertise)
+2. Behavioral/situational (5 questions - STAR format friendly)
+3. Culture fit (3 questions - values alignment)
+4. Questions they should ask us (2 suggestions)
+
+For each: Include what you're testing for and good answer indicators.
+Tone: Respectful, designed to help candidates shine</code></pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Category 4: Productivity & Automation -->
+        <div class="category-header">
+            <h2>Category 4: Productivity & Automation (10 prompts)</h2>
+        </div>
+
+        <h3 id="prompt-31"><span class="prompt-number">#31</span> Daily Task Prioritizer</h3>
+        <div class="prompt-template">
+            <pre><code>Here's my task list for today:
+
+[LIST TASKS]
+
+Prioritize using Eisenhower Matrix:
+
+1. Urgent + Important (do first)
+2. Not urgent + Important (schedule)
+3. Urgent + Not important (delegate/automate)
+4. Not urgent + Not important (eliminate)
+
+Give me a time-blocked schedule.</code></pre>
+        </div>
+
+        <h3 id="prompt-32"><span class="prompt-number">#32</span> Meeting Agenda Generator</h3>
+        <div class="prompt-template">
+            <pre><code>Create an agenda for [MEETING PURPOSE].
+
+Attendees: [WHO'S THERE]
+Duration: [TIME LIMIT]
+
+Structure:
+1. Objective (what we're deciding)
+2. Pre-read (what to review beforehand)
+3. Discussion points (with time allocations)
+4. Decision items (what needs approval)
+5. Action items template
+
+Keep it tight. No filler topics.</code></pre>
+        </div>
+
+        <h3 id="prompt-33"><span class="prompt-number">#33</span> Email Automation Template</h3>
+        <div class="prompt-template">
+            <pre><code>I keep sending this type of email:
+
+[DESCRIBE THE EMAIL TYPE]
+
+Create a template with:
+- Subject line (with [VARIABLE] placeholders)
+- Body structure
+- Sign-off
+
+Include merge fields for: [NAME, COMPANY, PRODUCT]
+
+Tone: [PROFESSIONAL / CASUAL / FRIENDLY]</code></pre>
+        </div>
+
+        <h3 id="prompt-34"><span class="prompt-number">#34</span> SOP (Standard Operating Procedure) Writer</h3>
+        <div class="prompt-template">
+            <pre><code>Document this process as an SOP:
+
+Process: [WHAT YOU DO]
+Frequency: [HOW OFTEN]
+Owner: [WHO'S RESPONSIBLE]
+
+Format:
+1. Purpose (why this matters)
+2. Prerequisites (what you need first)
+3. Step-by-step instructions (numbered)
+4. Quality checks (how to verify it's done right)
+5. Troubleshooting (common issues)
+
+Write for someone doing this for the first time.</code></pre>
+        </div>
+
+        <h3 id="prompt-35"><span class="prompt-number">#35</span> Workflow Automation Mapper</h3>
+        <div class="prompt-template">
+            <pre><code>I do this manually every [FREQUENCY]:
+
+[DESCRIBE REPETITIVE TASK]
+
+Map an automation workflow:
+
+1. Trigger (what starts the process)
+2. Actions (what happens automatically)
+3. Conditions (if/then logic)
+4. Outputs (where data goes)
+5. Tools needed (n8n, Zapier, Make, custom script)
+
+Estimate time saved per month.</code></pre>
+        </div>
+
+        <h3 id="prompt-36"><span class="prompt-number">#36</span> Focus Block Scheduler</h3>
+        <div class="prompt-template">
+            <pre><code>Help me design a focus block system.
+
+Work type: [DEEP WORK / SHALLOW WORK / MEETINGS]
+Peak hours: [WHEN YOU'RE MOST PRODUCTIVE]
+Interruptions: [WHAT BREAKS YOUR FLOW]
+
+Create:
+1. Daily template (time blocks with activities)
+2. Rules (when to say no, what to batch)
+3. Recovery blocks (breaks to prevent burnout)
+
+Optimize for [YOUR GOAL: quality output / speed / balance].</code></pre>
+        </div>
+
+        <h3 id="prompt-37"><span class="prompt-number">#37</span> Decision-Making Framework</h3>
+        <div class="prompt-template">
+            <pre><code>I'm deciding between [OPTION A] and [OPTION B].
+
+Context: [BRIEF BACKGROUND]
+
+Evaluate using:
+1. Pros/cons for each
+2. Impact score (1-10)
+3. Effort score (1-10)
+4. Reversibility (can you undo it?)
+5. Alignment with goals
+
+Recommend the best option with reasoning.</code></pre>
+        </div>
+
+        <h3 id="prompt-38"><span class="prompt-number">#38</span> Habit Tracker Template</h3>
+        <div class="prompt-template">
+            <pre><code>I want to build this habit:
+
+[HABIT DESCRIPTION]
+
+Design a tracking system:
+
+1. Trigger (what reminds you to do it)
+2. Behavior (specific action, <2 min to start)
+3. Reward (what you get immediately after)
+4. Frequency (daily / 3x week / etc.)
+5. Accountability (how you measure)
+
+Use Tiny Habits method. Make it stupid simple.</code></pre>
+        </div>
+
+        <h3 id="prompt-39"><span class="prompt-number">#39</span> Batch Processing Checklist</h3>
+        <div class="prompt-template">
+            <pre><code>I waste time switching between these tasks:
+
+[LIST TASKS]
+
+Create a batching plan:
+
+1. Group by context (similar work modes)
+2. Assign time blocks (when to batch)
+3. Prep checklist (what to gather before starting)
+4. Completion criteria (how to know you're done)
+
+Goal: Reduce context switching by 50%.</code></pre>
+        </div>
+
+        <h3 id="prompt-40"><span class="prompt-number">#40</span> Weekly Review Template</h3>
+        <div class="prompt-template">
+            <pre><code>Create a weekly review template for [YOUR ROLE].
+
+Sections:
+1. Wins (what went well)
+2. Misses (what didn't)
+3. Learnings (insights from this week)
+4. Next week priorities (top 3 goals)
+5. Adjustments (what to change)
+
+Time to complete: <15 min
+Format: Markdown checklist</code></pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Category 5: AI & Automation -->
+        <div class="category-header">
+            <h2>Category 5: AI & Automation (10 prompts)</h2>
+        </div>
+
+        <h3 id="prompt-41"><span class="prompt-number">#41</span> AI Agent Workflow Designer</h3>
+        <div class="prompt-template">
+            <pre><code>Design an AI agent for [USE CASE].
+
+Input: [WHAT THE AGENT RECEIVES]
+Output: [WHAT IT PRODUCES]
+Tools: [APIs / DATABASES / SERVICES IT ACCESSES]
+
+Workflow:
+1. Trigger (what starts it)
+2. Steps (what it does, in order)
+3. Decision points (if/then logic)
+4. Error handling (what happens if it fails)
+5. Human-in-the-loop (when to ask for input)
+
+Keep it autonomous but safe.</code></pre>
+        </div>
+
+        <h3 id="prompt-42"><span class="prompt-number">#42</span> Prompt Chain Builder</h3>
+        <div class="prompt-template">
+            <pre><code>I need a multi-step prompt chain for [OUTCOME].
+
+Example:
+Step 1: Generate 10 ideas
+Step 2: Evaluate top 3
+Step 3: Expand the best one into a plan
+
+For [YOUR TASK], design:
+- Number of steps
+- What each step asks
+- How output from step N feeds into step N+1
+
+Format: Copy-paste ready prompts.</code></pre>
+        </div>
+
+        <h3 id="prompt-43"><span class="prompt-number">#43</span> Budget Variance Explainer</h3>
+        <div class="prompt-template">
+            <pre><code>Analyze this budget variance for [DEPARTMENT/PROJECT].
+
+Budget data:
+- Budgeted: $[AMOUNT]
+- Actual: $[AMOUNT]
+- Variance: [+/- %]
+- Period: [MONTH/QUARTER]
+
+Create an executive summary:
+1. Key variances (top 3-5 line items, largest differences first)
+2. Root causes (why we're over/under budget)
+3. Impact (what this means for goals)
+4. Corrective actions (if over budget)
+5. Forecast adjustment (revised expectations for next period)
+
+Tone: Transparent, data-driven, action-oriented
+Audience: [CFO / BOARD / TEAM]</code></pre>
+        </div>
+
+        <h3 id="prompt-44"><span class="prompt-number">#44</span> AI Tool Comparison</h3>
+        <div class="prompt-template">
+            <pre><code>I'm choosing between [TOOL A] and [TOOL B] for [USE CASE].
+
+Compare on:
+1. Accuracy (for my specific task)
+2. Speed (response time)
+3. Cost (per 1000 requests)
+4. API ease (integration effort)
+5. Limitations (what it can't do)
+
+Recommend based on: [BUDGET / QUALITY / SPEED]</code></pre>
+        </div>
+
+        <h3 id="prompt-45"><span class="prompt-number">#45</span> Competitive Battle Card</h3>
+        <div class="prompt-template">
+            <pre><code>Create a competitive battle card for [YOUR PRODUCT] vs. [COMPETITOR].
+
+Product: [WHAT YOU SELL]
+Competitor: [WHO YOU'RE COMPARING AGAINST]
+Audience: [SALES TEAM / PROSPECTS]
+
+Include:
+1. Quick comparison (3-column table: Feature | Us | Them)
+2. Our strengths (what we do better)
+3. Their strengths (where they win - be honest)
+4. Win strategies (how to position against them)
+5. Common objections (how to respond when they bring up competitor)
+6. Proof points (customer wins, data, testimonials)
+
+Tone: Confident but fair, fact-based</code></pre>
+        </div>
+
+        <h3 id="prompt-46"><span class="prompt-number">#46</span> Customer Objection Response</h3>
+        <div class="prompt-template">
+            <pre><code>Help me respond to this customer objection: "[OBJECTION]"
+
+Context:
+- Product: [WHAT YOU SELL]
+- Customer type: [WHO THEY ARE]
+- Stage: [DISCOVERY / DEMO / NEGOTIATION]
+- Their concern: [WHAT THEY'RE WORRIED ABOUT]
+
+Provide:
+1. Acknowledge (validate their concern)
+2. Clarify (ask questions to understand root cause)
+3. Respond (address the objection with proof/data)
+4. Confirm (check if concern is resolved)
+5. Alternative responses (2-3 different angles)
+
+Tone: Empathetic, consultative, solution-focused</code></pre>
+        </div>
+
+        <h3 id="prompt-47"><span class="prompt-number">#47</span> Chatbot Conversation Flow</h3>
+        <div class="prompt-template">
+            <pre><code>Design a chatbot for [PURPOSE].
+
+User intent: [WHAT THEY WANT]
+Personality: [BRAND VOICE]
+
+Map the conversation:
+1. Greeting (how it starts)
+2. Intent detection (what questions to ask)
+3. Response paths (different user scenarios)
+4. Escalation (when to hand off to human)
+5. Closing (how it ends)
+
+Keep flows <5 steps per path.</code></pre>
+        </div>
+
+        <h3 id="prompt-48"><span class="prompt-number">#48</span> AI Evaluation Rubric</h3>
+        <div class="prompt-template">
+            <pre><code>I'm testing an AI model for [TASK].
+
+Create an evaluation rubric:
+
+Criteria:
+1. Accuracy (correct vs. incorrect)
+2. Relevance (on-topic vs. off-topic)
+3. Tone (matches brand voice)
+4. Completeness (answers the full question)
+5. Safety (avoids harmful content)
+
+Score each 1-5. Define what each score means.</code></pre>
+        </div>
+
+        <h3 id="prompt-49"><span class="prompt-number">#49</span> Prompt Library Organizer</h3>
+        <div class="prompt-template">
+            <pre><code>I have 50+ prompts. Help me organize them.
+
+Categories: [YOUR DOMAINS]
+
+Structure:
+1. Folder taxonomy (how to group)
+2. Naming convention (how to label)
+3. Metadata tags (how to search)
+4. Version control (how to track changes)
+
+Output: Markdown folder structure.</code></pre>
+        </div>
+
+        <h3 id="prompt-50"><span class="prompt-number">#50</span> AI Integration Roadmap</h3>
+        <div class="prompt-template">
+            <pre><code>I want to add AI to [PRODUCT/WORKFLOW].
+
+Current state: [WHAT YOU DO NOW]
+Desired state: [WHAT YOU WANT AI TO DO]
+
+Build a roadmap:
+
+Phase 1: Quick wins (low effort, high impact)
+Phase 2: Core features (medium effort, high value)
+Phase 3: Advanced capabilities (high effort, differentiation)
+
+For each phase:
+- Features to build
+- Tools required
+- Success metrics
+- Timeline
+
+Prioritize pragmatism over perfection.</code></pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <div class="next-steps">
+            <h2>Next Steps</h2>
+
+            <p><strong>You just got 50 prompts. Now what?</strong></p>
+
+            <ol>
+                <li><strong>Bookmark this PDF</strong> - Keep it accessible. You'll use it weekly.</li>
+                <li><strong>Test 3 prompts today</strong> - Pick one from each category. See what works.</li>
+                <li><strong>Customize them</strong> - Replace [PLACEHOLDERS] with your specifics.</li>
+                <li><strong>Build a prompt library</strong> - Save your best variations in Notion, Obsidian, or a simple text file.</li>
+                <li><strong>Join the community</strong> - Get updates, new prompts, and share your wins.</li>
+            </ol>
+
+            <p><strong>Want more?</strong></p>
+
+            <p>Visit <strong>https://chudi-nnorukam-portfolio.vercel.app/</strong> for:</p>
+            <ul>
+                <li>Advanced workflow templates</li>
+                <li>AI agent blueprints</li>
+                <li>Weekly prompt breakdowns</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><strong>Built by Chudi Nnorukam</strong><br>
+            AI Systems Architect | Helping solopreneurs automate without chaos<br>
+            <a href="https://chudi-nnorukam-portfolio.vercel.app/" style="color: #3B5BDB;">https://chudi-nnorukam-portfolio.vercel.app/</a></p>
+
+            <p style="font-size: 8pt; color: #737373; margin-top: 16px; font-style: italic;">
+                Coming soon: Advanced prompts for Claude Code & AI-assisted development workflows.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

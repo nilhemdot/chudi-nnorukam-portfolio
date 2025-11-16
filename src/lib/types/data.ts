@@ -8,6 +8,11 @@ export interface SiteConfig {
 	uniqueEdge: string;
 	email: string;
 	website: string;
+	social: {
+		github: string;
+		linkedin: string;
+		x: string;
+	};
 	leadMagnet: {
 		title: string;
 		subtitle: string;

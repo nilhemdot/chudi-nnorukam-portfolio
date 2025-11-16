@@ -20,23 +20,37 @@
 	}
 </script>
 
-<section class="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
-	<div class="container mx-auto px-6 py-20">
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+	<!-- Background Image with WebP fallback -->
+	<picture class="absolute inset-0 w-full h-full">
+		<source srcset="/images/golden-gate-bg.webp" type="image/webp" />
+		<img
+			src="/images/golden-gate-bg.jpg"
+			alt="Golden Gate Bridge background"
+			class="w-full h-full object-cover"
+			loading="eager"
+		/>
+	</picture>
+
+	<!-- Gradient Overlay for Text Readability -->
+	<div class="absolute inset-0 bg-gradient-to-br from-slate-900/70 via-slate-800/60 to-slate-900/70"></div>
+
+	<div class="container mx-auto px-6 py-20 relative z-10">
 		<div class="max-w-4xl mx-auto text-center">
 			<!-- Headline -->
-			<h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-slate-900 mb-6 leading-tight">
+			<h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
 				{copy.headline}
 			</h1>
 
 			<!-- Subheadline -->
-			<p class="text-xl md:text-2xl text-slate-600 mb-10 max-w-3xl mx-auto">
+			<p class="text-xl md:text-2xl text-slate-100 mb-10 max-w-3xl mx-auto drop-shadow-md">
 				{copy.subheadline}
 			</p>
 
 			<!-- CTA Button -->
 			<button
 				onclick={handleCTAClick}
-				class="inline-flex items-center px-8 py-4 text-lg font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors duration-200 shadow-lg hover:shadow-xl"
+				class="inline-flex items-center px-8 py-4 text-lg font-semibold text-slate-900 bg-white rounded-lg hover:bg-slate-100 transition-all duration-200 shadow-xl hover:shadow-2xl hover:scale-105"
 			>
 				{copy.cta}
 				<svg
@@ -58,7 +72,7 @@
 			<!-- Scroll Indicator -->
 			<div class="mt-16 animate-bounce">
 				<svg
-					class="w-6 h-6 mx-auto text-slate-400"
+					class="w-6 h-6 mx-auto text-white/60"
 					fill="none"
 					stroke="currentColor"
 					viewBox="0 0 24 24"

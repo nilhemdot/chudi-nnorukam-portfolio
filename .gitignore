@@ -50,3 +50,4 @@ test-results/
 .vercel_build_output/
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+.vercel

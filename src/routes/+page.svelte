@@ -6,6 +6,7 @@
 	import Benefits from '$lib/components/Benefits.svelte';
 	import Offer from '$lib/components/Offer.svelte';
 	import Contact from '$lib/components/Contact.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 
 	import type { SiteConfig, Copy, Projects as ProjectsType, Experience as ExperienceType } from '$lib/types/data';
 
@@ -29,6 +30,9 @@
 		content="AI systems architect, prompt engineering, agent-based systems, Claude Code, n8n workflows, micro-SaaS, automation"
 	/>
 
+	<!-- Google Site Verification -->
+	<meta name="google-site-verification" content="nZW4GhD0aYvN4wHNlyfcA1umv8gdP26ol7Rk9yG8ZjU" />
+
 	<!-- Open Graph -->
 	<meta property="og:title" content="{siteConfig.name} – {siteConfig.title}" />
 	<meta property="og:description" content={siteConfig.tagline} />
@@ -42,12 +46,43 @@
 
 	<!-- Canonical -->
 	<link rel="canonical" href={siteConfig.website} />
+
+	<!-- JSON-LD Structured Data -->
+	{@html `<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Person",
+		"name": "${siteConfig.name}",
+		"jobTitle": "${siteConfig.title}",
+		"url": "${siteConfig.website}",
+		"sameAs": [
+			"${siteConfig.social.github}",
+			"${siteConfig.social.linkedin}",
+			"${siteConfig.social.x}"
+		],
+		"description": "${siteConfig.tagline}"
+	}
+	</script>`}
+
+	{@html `<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		"name": "${siteConfig.name}",
+		"url": "${siteConfig.website}",
+		"description": "${siteConfig.tagline}"
+	}
+	</script>`}
 </svelte:head>
 
-<Hero copy={copyData.hero} />
-<About config={siteConfig} stats={projectsData.stats} />
-<Experience timeline={experienceData.timeline} />
-<Projects projects={projectsData.projects} />
-<Benefits benefits={copyData.benefits} />
-<Offer leadMagnet={siteConfig.leadMagnet} />
-<Contact email={siteConfig.email} />
+<main id="main">
+	<Hero copy={copyData.hero} />
+	<About config={siteConfig} stats={projectsData.stats} />
+	<Experience timeline={experienceData.timeline} />
+	<Projects projects={projectsData.projects} />
+	<Benefits benefits={copyData.benefits} />
+	<Offer leadMagnet={siteConfig.leadMagnet} />
+	<Contact email={siteConfig.email} />
+</main>
+
+<Footer />
