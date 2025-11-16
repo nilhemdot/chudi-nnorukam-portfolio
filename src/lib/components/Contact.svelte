@@ -69,7 +69,7 @@
 				<!-- Name Field -->
 				<div>
 					<label for="name" class="block text-sm font-semibold text-slate-700 mb-2">
-						Name
+						Name <span class="text-red-600" aria-label="required">*</span>
 					</label>
 					<input
 						type="text"
@@ -78,6 +78,7 @@
 						required
 						disabled={isSubmitting}
 						maxlength="100"
+						aria-required="true"
 						class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
 						placeholder="Your name"
 					/>
@@ -85,15 +86,16 @@
 
 				<!-- Email Field -->
 				<div>
-					<label for="email" class="block text-sm font-semibold text-slate-700 mb-2">
-						Email
+					<label for="contact-email" class="block text-sm font-semibold text-slate-700 mb-2">
+						Email <span class="text-red-600" aria-label="required">*</span>
 					</label>
 					<input
 						type="email"
-						id="email"
+						id="contact-email"
 						bind:value={email}
 						required
 						disabled={isSubmitting}
+						aria-required="true"
 						class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
 						placeholder="your@email.com"
 					/>
@@ -101,8 +103,11 @@
 
 				<!-- Message Field -->
 				<div>
-					<label for="message" class="block text-sm font-semibold text-slate-700 mb-2">
-						Message
+					<label for="message" class="flex justify-between items-center text-sm font-semibold text-slate-700 mb-2">
+						<span>Message <span class="text-red-600" aria-label="required">*</span></span>
+						<span class="text-xs font-normal text-slate-500" aria-live="polite">
+							{message.length}/1000
+						</span>
 					</label>
 					<textarea
 						id="message"
@@ -111,9 +116,14 @@
 						disabled={isSubmitting}
 						rows="5"
 						maxlength="1000"
+						aria-required="true"
+						aria-describedby="message-hint"
 						class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed resize-none"
 						placeholder="Tell me about your project..."
 					></textarea>
+					<p id="message-hint" class="text-xs text-slate-500 mt-1">
+						Minimum 10 characters
+					</p>
 				</div>
 
 				<!-- Submit Button -->
@@ -154,6 +164,8 @@
 				<!-- Status Message -->
 				{#if statusMessage}
 					<div
+						role={messageType === 'error' ? 'alert' : 'status'}
+						aria-live="polite"
 						class="p-4 rounded-lg {messageType === 'success'
 							? 'bg-green-50 text-green-800 border border-green-200'
 							: 'bg-red-50 text-red-800 border border-red-200'}"

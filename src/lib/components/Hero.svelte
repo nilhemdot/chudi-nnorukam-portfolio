@@ -20,20 +20,30 @@
 	}
 </script>
 
-<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
-	<!-- Background Image with WebP fallback -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden scroll-mt-0">
+	<!-- Background Image with WebP fallback and responsive srcset -->
 	<picture class="absolute inset-0 w-full h-full">
-		<source srcset="/images/golden-gate-bg.webp" type="image/webp" />
+		<source
+			srcset="/images/golden-gate-bg-640.webp 640w, /images/golden-gate-bg-1280.webp 1280w, /images/golden-gate-bg.webp 1920w"
+			type="image/webp"
+			sizes="100vw"
+		/>
+		<source
+			srcset="/images/golden-gate-bg-640.jpg 640w, /images/golden-gate-bg-1280.jpg 1280w, /images/golden-gate-bg.jpg 1920w"
+			type="image/jpeg"
+			sizes="100vw"
+		/>
 		<img
 			src="/images/golden-gate-bg.jpg"
 			alt="Golden Gate Bridge background"
 			class="w-full h-full object-cover"
 			loading="eager"
+			fetchpriority="high"
 		/>
 	</picture>
 
-	<!-- Gradient Overlay for Text Readability -->
-	<div class="absolute inset-0 bg-gradient-to-br from-slate-900/70 via-slate-800/60 to-slate-900/70"></div>
+	<!-- Enhanced Gradient Overlay for Better Contrast -->
+	<div class="absolute inset-0 bg-gradient-to-br from-slate-900/85 via-slate-800/75 to-slate-900/85"></div>
 
 	<div class="container mx-auto px-6 py-20 relative z-10">
 		<div class="max-w-4xl mx-auto text-center">

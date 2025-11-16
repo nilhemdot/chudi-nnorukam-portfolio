@@ -68,8 +68,8 @@
 							href={link.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="text-gray-400 transition-colors hover:text-white"
-							aria-label={link.platform}
+							class="text-gray-400 transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 rounded"
+							aria-label="{link.platform} (opens in new tab)"
 						>
 							{@html icons[link.icon]}
 						</a>

@@ -59,6 +59,7 @@
 														class="w-5 h-5 text-slate-900 mr-2 mt-0.5 flex-shrink-0"
 														fill="currentColor"
 														viewBox="0 0 20 20"
+														aria-hidden="true"
 													>
 														<path
 															fill-rule="evenodd"
