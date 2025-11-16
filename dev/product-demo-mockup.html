@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>Prompt Template Mockup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            width: 1200px;
+            height: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 1100px;
+            height: 720px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle grid pattern */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 39px, #E2E8F0 39px, #E2E8F0 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 39px, #E2E8F0 39px, #E2E8F0 40px);
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge {
+            background: #0F172A;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+        }
+
+        .header .version {
+            font-size: 14px;
+            color: #64748B;
+            font-weight: 400;
+            margin-left: auto;
+        }
+
+        /* Layout grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto 1fr auto;
+            gap: 20px;
+            flex: 1;
+        }
+
+        /* Context section */
+        .context {
+            grid-column: 1 / 2;
+            grid-row: 1 / 2;
+            background: #F1F5F9;
+            border-left: 4px solid #3B82F6;
+            padding: 16px;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .context h2 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 12px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .context-item {
+            font-family: 'Fira Code', monospace;
+            font-size: 11px;
+            color: #1E293B;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .var {
+            color: #0EA5E9;
+            font-weight: 500;
+        }
+
+        .bracket {
+            color: #64748B;
+        }
+
+        /* Annotation */
+        .annotation {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .annotation-dot {
+            width: 8px;
+            height: 8px;
+            background: #0F172A;
+            border-radius: 50%;
+        }
+
+        .annotation-line {
+            width: 40px;
+            height: 2px;
+            background: #0F172A;
+        }
+
+        .annotation-box {
+            background: #0F172A;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .annotation-1 {
+            top: -20px;
+            left: 0;
+        }
+
+        .annotation-2 {
+            bottom: 50%;
+            right: -280px;
+            transform: translateY(50%);
+        }
+
+        .annotation-3 {
+            bottom: -20px;
+            right: 0;
+        }
+
+        /* Prompt body */
+        .prompt-body {
+            grid-column: 1 / 3;
+            grid-row: 2 / 3;
+            background: #1E293B;
+            border-radius: 8px;
+            padding: 20px;
+            overflow: auto;
+            position: relative;
+        }
+
+        .prompt-body h2 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #F8FAFC;
+            margin-bottom: 12px;
+        }
+
+        .prompt-body p {
+            font-size: 12px;
+            color: #E2E8F0;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .prompt-body ul {
+            list-style: none;
+            margin-bottom: 16px;
+            padding-left: 0;
+        }
+
+        .prompt-body li {
+            font-size: 12px;
+            color: #E2E8F0;
+            margin-bottom: 6px;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .prompt-body li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #60A5FA;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            padding: 12px;
+            font-family: 'Fira Code', monospace;
+            font-size: 11px;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        .key {
+            color: #60A5FA;
+        }
+
+        .string {
+            color: #34D399;
+        }
+
+        .number {
+            color: #F59E0B;
+        }
+
+        .bracket-code {
+            color: #E2E8F0;
+        }
+
+        /* Error section */
+        .error {
+            grid-column: 2 / 3;
+            grid-row: 3 / 4;
+            background: #FEF2F2;
+            border: 1px solid #FCA5A5;
+            border-radius: 6px;
+            padding: 16px;
+            position: relative;
+        }
+
+        .error h2 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #DC2626;
+            margin-bottom: 12px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .error-item {
+            font-family: 'Fira Code', monospace;
+            font-size: 10px;
+            color: #1E293B;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .error-code {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            padding: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 10px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="header">
+                <span class="badge">AI</span>
+                <h1>PROMPT TEMPLATE: Customer Research Analyzer</h1>
+                <span class="version">Version: 2.1 | Last Updated: Nov 2024</span>
+            </div>
+
+            <div class="grid">
+                <!-- Context Variables -->
+                <div class="context">
+                    <div class="annotation annotation-1">
+                        <div class="annotation-dot"></div>
+                        <div class="annotation-line"></div>
+                        <div class="annotation-box">{{User context variables}}</div>
+                    </div>
+
+                    <h2>## USER INPUTS</h2>
+                    <div class="context-item"><span class="var">{{user_goal}}</span>: <span class="bracket">[What user wants to learn]</span></div>
+                    <div class="context-item"><span class="var">{{industry}}</span>: <span class="bracket">[Target industry/niche]</span></div>
+                    <div class="context-item"><span class="var">{{data_source}}</span>: <span class="bracket">[Reviews, interviews, surveys]</span></div>
+                    <div class="context-item"><span class="var">{{output_format}}</span>: <span class="bracket">[Report, bullets, insights]</span></div>
+                </div>
+
+                <!-- Prompt Body -->
+                <div class="prompt-body">
+                    <div class="annotation annotation-2">
+                        <div class="annotation-dot"></div>
+                        <div class="annotation-line"></div>
+                        <div class="annotation-box">Structured output format</div>
+                    </div>
+
+                    <h2>## SYSTEM PROMPT</h2>
+                    <p>You are an expert customer research analyst. Analyze the provided <span class="var">{{data_source}}</span> to extract actionable insights for <span class="var">{{industry}}</span>.</p>
+
+                    <p style="margin-bottom: 8px; font-weight: 600;">Focus on:</p>
+                    <ul>
+                        <li>Pain points mentioned 3+ times</li>
+                        <li>Desired outcomes and goals</li>
+                        <li>Language patterns and terminology</li>
+                        <li>Objections and concerns</li>
+                    </ul>
+
+                    <h2 style="margin-top: 12px;">## OUTPUT FORMAT</h2>
+                    <p style="margin-bottom: 8px;">Return results as <span class="var">{{output_format}}</span> with:</p>
+                    <div class="code-block">{
+  <span class="key">"top_pain_points"</span>: [
+    {<span class="key">"pain"</span>: <span class="string">"string"</span>, <span class="key">"frequency"</span>: <span class="number">number</span>, <span class="key">"severity"</span>: <span class="string">"high|medium|low"</span>}
+  ],
+  <span class="key">"common_goals"</span>: [<span class="string">"string"</span>],
+  <span class="key">"voice_patterns"</span>: {
+    <span class="key">"phrases"</span>: [<span class="string">"string"</span>],
+    <span class="key">"tone"</span>: <span class="string">"string"</span>
+  }
+}</div>
+                </div>
+
+                <!-- Error Handling -->
+                <div class="error">
+                    <div class="annotation annotation-3">
+                        <div class="annotation-box">Error handling logic</div>
+                        <div class="annotation-line"></div>
+                        <div class="annotation-dot"></div>
+                    </div>
+
+                    <h2>## VALIDATION RULES</h2>
+                    <div class="error-item">• Min 100 words in {{data_source}}</div>
+                    <div class="error-item">• Max 5000 words processed</div>
+                    <div class="error-item">• If &lt; 3 pain points: flag "insufficient_data"</div>
+                    <div class="error-item">• If {{output_format}} invalid: default to JSON</div>
+
+                    <div class="error-code">{
+  <span class="key">"error"</span>: <span class="string">"insufficient_data"</span>,
+  <span class="key">"message"</span>: <span class="string">"Need at least 3 distinct pain points"</span>,
+  <span class="key">"suggestions"</span>: [<span class="string">"Add more customer feedback"</span>]
+}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

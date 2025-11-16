@@ -16,12 +16,12 @@
 	}
 
 	let {
-		imageSrc = '/images/demo/prompt-template-placeholder.svg',
-		imageAlt = 'AI Prompt Template Demo',
+		imageSrc = '/images/demo/prompt-template.webp',
+		imageAlt = 'AI Prompt Template: Customer Research Analyzer with context variables, structured output, and error handling',
 		annotations = [
 			{
 				position: 'top-left',
-				text: 'User context variables',
+				text: '{{User context variables}}',
 				delay: 300
 			},
 			{
@@ -88,47 +88,18 @@
 		isVisible = inView;
 	}}
 >
-	<!-- TODO: Replace with actual prompt template screenshot -->
-	<!-- Placeholder mockup container -->
-	<div class="relative aspect-[3/2] bg-gradient-to-br from-slate-100 to-slate-200 rounded-lg shadow-2xl overflow-hidden">
-		<!-- Placeholder grid pattern to simulate document -->
-		<svg class="absolute inset-0 w-full h-full opacity-10" xmlns="http://www.w3.org/2000/svg">
-			<defs>
-				<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-					<path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1" />
-				</pattern>
-			</defs>
-			<rect width="100%" height="100%" fill="url(#grid)" />
-		</svg>
-
-		<!-- Placeholder document structure -->
-		<div class="relative p-8 md:p-12">
-			<div class="space-y-4">
-				<!-- Header bars -->
-				<div class="h-8 bg-slate-300 rounded w-3/4 animate-pulse"></div>
-				<div class="h-4 bg-slate-200 rounded w-1/2 animate-pulse"></div>
-
-				<!-- Content blocks -->
-				<div class="mt-8 space-y-3">
-					<div class="h-3 bg-slate-200 rounded w-full"></div>
-					<div class="h-3 bg-slate-200 rounded w-5/6"></div>
-					<div class="h-3 bg-slate-200 rounded w-4/6"></div>
-				</div>
-
-				<!-- Code block simulation -->
-				<div class="mt-6 bg-slate-900 rounded p-4 space-y-2">
-					<div class="h-2 bg-green-400 rounded w-1/3 opacity-70"></div>
-					<div class="h-2 bg-blue-400 rounded w-2/3 opacity-70"></div>
-					<div class="h-2 bg-purple-400 rounded w-1/2 opacity-70"></div>
-				</div>
-
-				<!-- More content -->
-				<div class="mt-6 space-y-3">
-					<div class="h-3 bg-slate-200 rounded w-full"></div>
-					<div class="h-3 bg-slate-200 rounded w-4/5"></div>
-				</div>
-			</div>
-		</div>
+	<!-- Product demo image with WebP and JPG fallback -->
+	<div class="relative aspect-[3/2] rounded-lg shadow-2xl overflow-hidden">
+		<picture>
+			<source srcset="{imageSrc}" type="image/webp" />
+			<source srcset="/images/demo/prompt-template.jpg" type="image/jpeg" />
+			<img
+				src="/images/demo/prompt-template.jpg"
+				alt={imageAlt}
+				class="w-full h-full object-cover"
+				loading="lazy"
+			/>
+		</picture>
 
 		<!-- Annotations -->
 		{#each annotations as annotation, index}
