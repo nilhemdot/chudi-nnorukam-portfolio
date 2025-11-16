@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { SiteConfig, Projects } from '$lib/types/data';
+	import WorkflowDiagram from '$lib/components/WorkflowDiagram.svelte';
 
 	interface AboutProps {
 		config: SiteConfig;
@@ -35,9 +36,15 @@
 					</div>
 
 					<!-- Voice Quote -->
-					<blockquote class="text-lg text-slate-600 italic border-l-4 border-slate-300 pl-6 py-2">
+					<blockquote class="text-lg text-slate-600 italic border-l-4 border-slate-300 pl-6 py-2 mb-12">
 						"You don't automate nothing — you first fix something that works."
 					</blockquote>
+
+					<!-- How I Work -->
+					<div class="mt-12">
+						<h3 class="text-2xl font-bold text-slate-900 mb-8 text-center">How I Work</h3>
+						<WorkflowDiagram />
+					</div>
 				</div>
 
 				<!-- Stats Sidebar -->

@@ -7,7 +7,11 @@
 			"tagline": "One idea, every platform, automatically",
 			"description": "Turns one long-form idea into multi-platform content + scheduled posts automatically.",
 			"tags": ["AI", "Content", "Automation"],
-			"featured": true
+			"featured": true,
+			"problem": "Content creators spend hours manually adapting one piece of content for different platforms (Twitter, LinkedIn, blog), leading to burnout and inconsistent posting schedules.",
+			"solution": "Built an AI-powered workflow using Claude API + n8n that automatically transforms long-form content into platform-optimized versions with scheduling integration. Custom prompts maintain brand voice across all outputs.",
+			"results": "Reduced content repurposing time from 4 hours to 15 minutes per piece. Client increased posting frequency from 2x/week to daily across 3 platforms.",
+			"techStack": ["Claude API", "n8n", "Make.com", "Twitter API"]
 		},
 		{
 			"id": 2,
@@ -16,7 +20,11 @@
 			"tagline": "Price your work confidently",
 			"description": "A creator pricing tool: factoring marketplace fees, taxes, tips — so you charge confidently.",
 			"tags": ["SaaS", "Pricing", "Tools"],
-			"featured": true
+			"featured": true,
+			"problem": "Freelancers and creators consistently undercharge because they don't account for platform fees, taxes, and payment processing costs, leaving 20-30% on the table.",
+			"solution": "Developed an interactive calculator with Next.js that factors in all hidden costs (Stripe fees, platform commissions, estimated taxes) and reverse-calculates the price needed to hit target income. Includes preset templates for common platforms.",
+			"results": "450+ creators used the tool in first month. Average user increased their rates by 23% after seeing the true cost breakdown.",
+			"techStack": ["Next.js", "Tailwind CSS", "Vercel", "Google Analytics"]
 		},
 		{
 			"id": 3,
@@ -25,7 +33,11 @@
 			"tagline": "SOPs that guide, not gatekeep",
 			"description": "Converts static SOPs into shareable, interactive wizards with guided step paths.",
 			"tags": ["Workflow", "SOP", "Interactive"],
-			"featured": true
+			"featured": true,
+			"problem": "Teams waste time answering the same process questions because static SOP documents are hard to follow and don't guide users through decision trees.",
+			"solution": "Created a no-code tool that converts standard operating procedures into interactive, step-by-step wizards with conditional logic. Users can share a link and recipients get guided through the exact steps they need based on their answers.",
+			"results": "Client onboarding team reduced 'how do I...' support tickets by 60%. Average task completion time decreased from 45 minutes to 12 minutes.",
+			"techStack": ["SvelteKit", "TypeScript", "Supabase", "Vercel"]
 		},
 		{
 			"id": 4,

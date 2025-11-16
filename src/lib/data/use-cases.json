@@ -1,0 +1,85 @@
+{
+	"useCases": [
+		{
+			"id": "solopreneurs",
+			"title": "For Solopreneurs",
+			"headline": "Reclaim 10+ hours per week",
+			"description": "Turn repetitive tasks into automated workflows while maintaining your personal touch.",
+			"benefits": [
+				"Automate content repurposing across platforms",
+				"Build customer research systems that run themselves",
+				"Create follow-up sequences without hiring a VA",
+				"Generate on-brand social posts in minutes"
+			],
+			"examplePrompts": [
+				{
+					"name": "Content Repurposer",
+					"description": "Transforms one long-form piece into tweets, LinkedIn posts, and blog summaries"
+				},
+				{
+					"name": "Customer Insight Extractor",
+					"description": "Analyzes customer conversations and surfaces recurring pain points"
+				},
+				{
+					"name": "Meeting-to-Action-Items",
+					"description": "Converts call transcripts into follow-up tasks and email drafts"
+				}
+			],
+			"bestFor": "Solo operators drowning in admin work who need to focus on revenue-generating activities."
+		},
+		{
+			"id": "agencies",
+			"title": "For Agencies",
+			"headline": "Scale client work without burning out",
+			"description": "Systematize your service delivery with reusable AI workflows that maintain quality at scale.",
+			"benefits": [
+				"Standardize client onboarding and reporting",
+				"Create repeatable deliverables with consistent quality",
+				"Reduce revision rounds with structured outputs",
+				"Train junior team members faster with documented prompts"
+			],
+			"examplePrompts": [
+				{
+					"name": "Client Brief Analyzer",
+					"description": "Extracts requirements from messy client emails and creates structured briefs"
+				},
+				{
+					"name": "Campaign Report Generator",
+					"description": "Turns raw analytics into client-ready insights and recommendations"
+				},
+				{
+					"name": "Content Calendar Builder",
+					"description": "Generates 30-day content plans based on client goals and industry trends"
+				}
+			],
+			"bestFor": "Service businesses that need to deliver more client work without hiring proportionally."
+		},
+		{
+			"id": "saas",
+			"title": "For SaaS Teams",
+			"headline": "Build faster, ship smarter",
+			"description": "Accelerate product development and customer success with AI-powered automation.",
+			"benefits": [
+				"Generate user documentation from product specs",
+				"Automate customer support ticket categorization",
+				"Create personalized onboarding flows at scale",
+				"Extract feature requests from user feedback"
+			],
+			"examplePrompts": [
+				{
+					"name": "Feature Spec to Docs",
+					"description": "Converts technical specifications into user-friendly documentation"
+				},
+				{
+					"name": "Support Ticket Triager",
+					"description": "Categorizes and prioritizes incoming support requests automatically"
+				},
+				{
+					"name": "Churn Risk Detector",
+					"description": "Analyzes usage patterns and identifies at-risk accounts"
+				}
+			],
+			"bestFor": "Product teams that need to move fast without sacrificing documentation or customer experience."
+		}
+	]
+}

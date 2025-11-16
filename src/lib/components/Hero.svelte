@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Copy } from '$lib/types/data';
 	import { browser } from '$app/environment';
+	import ProductDemo from '$lib/components/ProductDemo.svelte';
 
 	interface HeroProps {
 		copy: Copy['hero'];
@@ -78,6 +79,11 @@
 					/>
 				</svg>
 			</button>
+
+			<!-- Product Demo -->
+			<div class="mt-20">
+				<ProductDemo />
+			</div>
 
 			<!-- Scroll Indicator -->
 			<div class="mt-16 animate-bounce">

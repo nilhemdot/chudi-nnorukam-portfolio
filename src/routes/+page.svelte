@@ -3,6 +3,7 @@
 	import About from '$lib/components/About.svelte';
 	import Experience from '$lib/components/Experience.svelte';
 	import Projects from '$lib/components/Projects.svelte';
+	import UseCases from '$lib/components/UseCases.svelte';
 	import Benefits from '$lib/components/Benefits.svelte';
 	import Offer from '$lib/components/Offer.svelte';
 	import Contact from '$lib/components/Contact.svelte';
@@ -80,6 +81,7 @@
 	<About config={siteConfig} stats={projectsData.stats} />
 	<Experience timeline={experienceData.timeline} />
 	<Projects projects={projectsData.projects} />
+	<UseCases />
 	<Benefits benefits={copyData.benefits} />
 	<Offer leadMagnet={siteConfig.leadMagnet} />
 	<Contact email={siteConfig.email} />

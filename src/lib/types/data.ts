@@ -53,6 +53,10 @@ export interface Project {
 	description: string;
 	tags: string[];
 	featured: boolean;
+	problem?: string;
+	solution?: string;
+	results?: string;
+	techStack?: string[];
 }
 
 export interface Projects {
