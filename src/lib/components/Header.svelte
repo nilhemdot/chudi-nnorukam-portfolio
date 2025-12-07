@@ -4,12 +4,7 @@
 	let mobileMenuOpen = $state(false);
 
 	const navItems = [
-		{ label: 'Home', href: '#hero' },
-		{ label: 'About', href: '#about' },
-		{ label: 'Experience', href: '#experience' },
-		{ label: 'Projects', href: '#projects' },
-		{ label: 'Get Templates', href: '#offer' },
-		{ label: 'Contact', href: '#contact' }
+		// { label: 'Home', href: '#hero' }, // Usually logo is home
 	];
 
 	function toggleMobileMenu() {
@@ -41,33 +36,39 @@
 	}
 </script>
 
-<header class="sticky top-0 z-50 bg-white shadow-sm">
-	<nav class="container mx-auto px-6 py-4" aria-label="Main navigation">
+<header class="absolute top-0 z-50 w-full bg-transparent">
+	<nav class="container mx-auto px-6 py-6" aria-label="Main navigation">
 		<div class="flex items-center justify-between">
 			<!-- Logo -->
-			<a href="#hero" class="text-xl font-bold text-gray-900" onclick={(e) => smoothScroll(e, '#hero')}>
+			<a
+				href="#hero"
+				class="text-xl font-bold text-white"
+				onclick={(e) => smoothScroll(e, '#hero')}
+			>
 				Chudi Nnorukam
 			</a>
 
-			<!-- Desktop Navigation -->
-			<ul class="hidden items-center gap-8 md:flex">
-				{#each navItems as item}
-					<li>
-						<a
-							href={item.href}
-							class="text-gray-700 transition-colors hover:text-blue-600"
-							onclick={(e) => smoothScroll(e, item.href)}
-						>
-							{item.label}
-						</a>
-					</li>
-				{/each}
-			</ul>
+			<!-- Desktop Navigation (Right aligned buttons) -->
+			<div class="hidden items-center gap-6 md:flex">
+				<a
+					href="/login"
+					class="text-sm font-medium text-gray-300 transition-colors hover:text-white"
+				>
+					Log in
+				</a>
+				<a
+					href="#offer"
+					class="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+					onclick={(e) => smoothScroll(e, '#offer')}
+				>
+					Get started
+				</a>
+			</div>
 
 			<!-- Mobile Menu Button -->
 			<button
 				type="button"
-				class="md:hidden"
+				class="text-white md:hidden"
 				aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
 				aria-expanded={mobileMenuOpen}
 				onclick={toggleMobileMenu}
@@ -100,19 +101,24 @@
 
 		<!-- Mobile Navigation -->
 		{#if mobileMenuOpen}
-			<ul class="mt-4 flex flex-col gap-4 border-t border-gray-200 pt-4 md:hidden">
-				{#each navItems as item}
-					<li>
-						<a
-							href={item.href}
-							class="block text-gray-700 transition-colors hover:text-blue-600"
-							onclick={(e) => smoothScroll(e, item.href)}
-						>
-							{item.label}
-						</a>
-					</li>
-				{/each}
-			</ul>
+			<div
+				class="mt-4 flex flex-col gap-4 rounded-lg border border-gray-800 bg-slate-900/95 p-6 backdrop-blur-sm md:hidden"
+			>
+				<a
+					href="/login"
+					class="block text-center text-gray-300 hover:text-white"
+					onclick={closeMobileMenu}
+				>
+					Log in
+				</a>
+				<a
+					href="#offer"
+					class="block w-full rounded-md bg-white px-5 py-2.5 text-center text-sm font-semibold text-slate-900 hover:bg-gray-100"
+					onclick={(e) => smoothScroll(e, '#offer')}
+				>
+					Get started
+				</a>
+			</div>
 		{/if}
 	</nav>
 </header>

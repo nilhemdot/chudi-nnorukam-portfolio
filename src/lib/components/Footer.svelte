@@ -31,26 +31,34 @@
 	};
 </script>
 
-<footer class="bg-gray-900 text-white">
+<footer class="border-t border-gray-800 bg-[#0A0F1C] text-white">
 	<div class="container mx-auto px-6 py-12">
-		<div class="grid gap-8 md:grid-cols-3">
-			<!-- About Column -->
-			<div>
-				<h3 class="mb-4 text-lg font-bold">Chudi Nnorukam</h3>
-				<p class="text-sm text-gray-400">
+		<div class="grid gap-12 md:grid-cols-4">
+			<!-- Brand Column -->
+			<div class="md:col-span-2">
+				<div class="mb-4 flex items-center gap-2">
+					<div class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+						<span class="font-bold text-white">C</span>
+					</div>
+					<h3 class="text-xl font-bold">Chudi Nnorukam</h3>
+				</div>
+				<p class="max-w-md text-sm leading-relaxed text-gray-400">
 					AI Systems Architect building agent-based workflows that turn complexity into clarity.
+					Helping solopreneurs and teams ship faster.
 				</p>
 			</div>
 
 			<!-- Quick Links Column -->
 			<div>
-				<h3 class="mb-4 text-lg font-bold">Quick Links</h3>
-				<ul class="space-y-2">
+				<h3 class="mb-6 text-sm font-semibold uppercase tracking-wider text-gray-500">
+					Quick Links
+				</h3>
+				<ul class="space-y-3">
 					{#each navLinks as link}
 						<li>
 							<a
 								href={link.href}
-								class="text-sm text-gray-400 transition-colors hover:text-white"
+								class="text-sm text-gray-400 transition-colors hover:text-[#FFA500]"
 							>
 								{link.label}
 							</a>
@@ -61,14 +69,14 @@
 
 			<!-- Connect Column -->
 			<div>
-				<h3 class="mb-4 text-lg font-bold">Connect</h3>
+				<h3 class="mb-6 text-sm font-semibold uppercase tracking-wider text-gray-500">Connect</h3>
 				<div class="flex gap-4">
 					{#each socialLinks as link}
 						<a
 							href={link.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="text-gray-400 transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 rounded"
+							class="rounded-full p-2 text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
 							aria-label="{link.platform} (opens in new tab)"
 						>
 							{@html icons[link.icon]}
@@ -80,18 +88,15 @@
 
 		<!-- Bottom Bar -->
 		<div
-			class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-8 md:flex-row"
+			class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-8 md:flex-row"
 		>
-			<p class="text-sm text-gray-400">
+			<p class="text-xs text-gray-500">
 				© {currentYear} Chudi Nnorukam. All rights reserved.
 			</p>
 
 			<div class="flex gap-6">
 				{#each legalLinks as link}
-					<a
-						href={link.href}
-						class="text-sm text-gray-400 transition-colors hover:text-white"
-					>
+					<a href={link.href} class="text-xs text-gray-500 transition-colors hover:text-gray-300">
 						{link.label}
 					</a>
 				{/each}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "agent-swarm",
+    "title": "Autonomous Agent Swarm",
+    "description": "A flocking simulation based on the Craig Reynolds Boids algorithm. Demonstrates emergent behavior from simple rules: Separation, Alignment, and Cohesion.",
+    "tech": ["Canvas", "Physics", "Algorithms"],
+    "status": "Live"
+  },
+  {
+    "id": "rag-pipeline",
+    "title": "RAG Knowledge Graph",
+    "description": "Visualizing vector embeddings in 3D space. (Placeholder for future demo)",
+    "tech": ["Three.js", "Vector DB"],
+    "status": "In Development"
+  }
+]

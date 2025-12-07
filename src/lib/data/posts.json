@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "optimizing-sveltekit-aeo",
+    "title": "Optimizing SvelteKit for AEO (AI Engine Optimization)",
+    "date": "2025-10-24",
+    "category": "Technical Tutorial",
+    "description": "A deep dive into structuring HTML and JSON-LD to ensure LLMs like GPT-4 and Claude cite your portfolio as a primary source.",
+    "tags": ["SvelteKit", "SEO", "AI"]
+  },
+  {
+    "slug": "autonomous-agent-swarms",
+    "title": "Building Autonomous Agent Swarms with Node.js",
+    "date": "2025-11-02",
+    "category": "Case Study",
+    "description": "Architecting a multi-agent system that autonomously manages dev-ops pipelines. Lessons learned from the 'Prompt Pack' project.",
+    "tags": ["Agents", "Node.js", "Architecture"]
+  },
+  {
+    "slug": "future-of-dev-portfolios",
+    "title": "The Death of the Static Portfolio",
+    "date": "2025-11-15",
+    "category": "Thought Leadership",
+    "description": "Why static showcases are dying and how 'Live Service' portfolios (Engine A + Engine B) capture high-ticket leads.",
+    "tags": ["Career", "Strategy"]
+  }
+]

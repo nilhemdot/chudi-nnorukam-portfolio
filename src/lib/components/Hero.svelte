@@ -1,107 +1,146 @@
 <script lang="ts">
 	import type { Copy } from '$lib/types/data';
 	import { browser } from '$app/environment';
-	import ProductDemo from '$lib/components/ProductDemo.svelte';
 
 	interface HeroProps {
 		copy: Copy['hero'];
-		ctaTarget?: string;
 	}
 
-	let { copy, ctaTarget = 'offer' }: HeroProps = $props();
+	let { copy }: HeroProps = $props();
 
-	function handleCTAClick() {
+	function scrollToProjects() {
 		if (browser) {
-			const target = document.getElementById(ctaTarget);
+			const target = document.getElementById('projects');
 			if (target) {
 				target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-				window.history.pushState({}, '', `#${ctaTarget}`);
 			}
 		}
 	}
 </script>
 
-<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden scroll-mt-0">
-	<!-- Background Image with WebP fallback and responsive srcset -->
-	<picture class="absolute inset-0 w-full h-full">
-		<source
-			srcset="/images/golden-gate-bg-640.webp 640w, /images/golden-gate-bg-1280.webp 1280w, /images/golden-gate-bg.webp 1920w"
-			type="image/webp"
-			sizes="100vw"
-		/>
-		<source
-			srcset="/images/golden-gate-bg-640.jpg 640w, /images/golden-gate-bg-1280.jpg 1280w, /images/golden-gate-bg.jpg 1920w"
-			type="image/jpeg"
-			sizes="100vw"
-		/>
-		<img
-			src="/images/golden-gate-bg.jpg"
-			alt="Golden Gate Bridge background"
-			class="w-full h-full object-cover"
-			loading="eager"
-			fetchpriority="high"
-		/>
-	</picture>
+<section
+	id="hero"
+	class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0A0F1C] pt-20"
+>
+	<!-- Background Effects -->
+	<div class="pointer-events-none absolute inset-0 overflow-hidden">
+		<div
+			class="absolute left-1/2 top-0 h-[500px] w-[1000px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[100px]"
+		></div>
+	</div>
 
-	<!-- Enhanced Gradient Overlay for Better Contrast -->
-	<div class="absolute inset-0 bg-gradient-to-br from-slate-900/85 via-slate-800/75 to-slate-900/85"></div>
-
-	<div class="container mx-auto px-6 py-20 relative z-10">
-		<div class="max-w-4xl mx-auto text-center">
+	<div class="container relative z-10 mx-auto px-6">
+		<div class="mx-auto max-w-5xl text-center">
 			<!-- Headline -->
-			<h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
-				{copy.headline}
+			<h1 class="mb-6 text-5xl font-bold leading-tight tracking-tight text-white md:text-7xl">
+				Stop prompting from scratch. <br class="hidden md:block" />
+				<span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+					Start shipping faster.
+				</span>
 			</h1>
 
 			<!-- Subheadline -->
-			<p class="text-xl md:text-2xl text-slate-100 mb-10 max-w-3xl mx-auto drop-shadow-md">
-				{copy.subheadline}
+			<p class="mx-auto mb-10 max-w-2xl text-xl leading-relaxed text-gray-400">
+				I build agent-based workflows that turn complexity into clarity. Helping solopreneurs and
+				teams ship faster.
 			</p>
 
-			<!-- CTA Button -->
-			<button
-				onclick={handleCTAClick}
-				class="inline-flex items-center px-8 py-4 text-lg font-semibold text-slate-900 bg-white rounded-lg hover:bg-slate-100 transition-all duration-200 shadow-xl hover:shadow-2xl hover:scale-105"
-			>
-				{copy.cta}
-				<svg
-					class="ml-2 w-5 h-5"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-					xmlns="http://www.w3.org/2000/svg"
+			<!-- Buttons -->
+			<div class="mb-16 flex flex-col items-center justify-center gap-4 sm:flex-row">
+				<button
+					onclick={scrollToProjects}
+					class="w-full rounded-lg bg-white px-8 py-4 font-bold text-slate-900 shadow-lg transition-colors hover:bg-gray-100 hover:shadow-xl sm:w-auto"
 				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M13 7l5 5m0 0l-5 5m5-5H6"
-					/>
-				</svg>
-			</button>
-
-			<!-- Product Demo -->
-			<div class="mt-20">
-				<ProductDemo />
+					View My Projects
+				</button>
+				<a
+					href="/resume.pdf"
+					target="_blank"
+					class="w-full rounded-lg border border-gray-700 bg-transparent px-8 py-4 font-semibold text-white transition-colors hover:bg-white/5 sm:w-auto"
+				>
+					Download Resume
+				</a>
 			</div>
 
-			<!-- Scroll Indicator -->
-			<div class="mt-16 animate-bounce">
-				<svg
-					class="w-6 h-6 mx-auto text-white/60"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-					xmlns="http://www.w3.org/2000/svg"
+			<!-- Dashboard Image -->
+			<div
+				class="relative overflow-hidden rounded-xl border border-gray-800 bg-gray-900/50 shadow-2xl backdrop-blur-sm"
+			>
+				<div
+					class="absolute inset-0 z-10 bg-gradient-to-t from-[#0A0F1C] via-transparent to-transparent"
+				></div>
+				<img
+					src="/dashboard-preview.png"
+					alt="Agent Workflow Dashboard"
+					class="h-auto w-full object-cover opacity-90"
+					width="1200"
+					height="675"
+				/>
+
+				<!-- Floating UI Elements (Decorative) -->
+				<div
+					class="animate-float absolute left-10 top-10 hidden rounded-lg border border-slate-700 bg-slate-800/90 p-4 shadow-lg backdrop-blur-md md:block"
 				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M19 9l-7 7-7-7"
-					/>
-				</svg>
+					<div class="mb-2 flex items-center gap-3">
+						<div class="h-3 w-3 rounded-full bg-green-400"></div>
+						<span class="font-mono text-xs text-green-400">Agent Active</span>
+					</div>
+					<div class="space-y-2">
+						<div class="h-2 w-24 rounded bg-slate-600"></div>
+						<div class="h-2 w-16 rounded bg-slate-600"></div>
+					</div>
+				</div>
+
+				<div
+					class="animate-float-delayed absolute bottom-20 right-10 hidden rounded-lg border border-slate-700 bg-slate-800/90 p-4 shadow-lg backdrop-blur-md md:block"
+				>
+					<div class="flex items-center gap-3">
+						<div
+							class="flex h-8 w-8 items-center justify-center rounded-full bg-purple-500/20 text-purple-400"
+						>
+							<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+								><path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M13 10V3L4 14h7v7l9-11h-7z"
+								></path></svg
+							>
+						</div>
+						<div>
+							<div class="text-xs text-gray-400">Efficiency Boost</div>
+							<div class="text-sm font-bold text-white">+320%</div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
 </section>
+
+<style>
+	@keyframes float {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-10px);
+		}
+	}
+	@keyframes float-delayed {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-10px);
+		}
+	}
+	.animate-float {
+		animation: float 6s ease-in-out infinite;
+	}
+	.animate-float-delayed {
+		animation: float-delayed 7s ease-in-out infinite 1s;
+	}
+</style>

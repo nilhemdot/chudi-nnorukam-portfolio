@@ -15,28 +15,37 @@
 		network:
 			'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9',
 		users:
-			'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z'
+			'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
+		scale:
+			'M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3',
+		lock: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'
 	};
 </script>
 
-<section id="benefits" class="py-20 bg-slate-50">
+<section id="approach" class="bg-white py-24">
 	<div class="container mx-auto px-6">
-		<div class="max-w-6xl mx-auto">
-			<h2 class="text-4xl font-bold text-slate-900 mb-4 text-center">My Approach</h2>
-			<p class="text-lg text-slate-600 mb-12 text-center max-w-2xl mx-auto">
-				I build systems that work quietly in the background, not shiny demos that fall apart under
-				real-world use.
-			</p>
+		<div class="mx-auto max-w-6xl">
+			<div class="mb-12 text-left">
+				<h2 class="mb-4 text-3xl font-bold text-slate-900">My Approach</h2>
+				<p class="max-w-2xl text-lg text-slate-600">
+					I build systems that work quietly in the background, not shiny demos that fall apart under
+					real-world use.
+				</p>
+			</div>
 
 			<!-- Benefits Grid -->
-			<div class="grid md:grid-cols-2 gap-8">
+			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 				{#each benefits as benefit}
-					<div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+					<div
+						class="group rounded-xl border border-slate-100 bg-slate-50 p-6 transition-colors hover:border-slate-200"
+					>
 						<!-- Icon -->
 						<div class="mb-4">
-							<div class="w-12 h-12 bg-slate-900 rounded-lg flex items-center justify-center">
+							<div
+								class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-100 bg-white shadow-sm transition-transform duration-200 group-hover:scale-110"
+							>
 								<svg
-									class="w-6 h-6 text-white"
+									class="h-5 w-5 text-slate-900"
 									fill="none"
 									stroke="currentColor"
 									viewBox="0 0 24 24"
@@ -53,12 +62,12 @@
 						</div>
 
 						<!-- Title -->
-						<h3 class="text-xl font-bold text-slate-900 mb-3">
+						<h3 class="mb-2 text-lg font-bold text-slate-900">
 							{benefit.title}
 						</h3>
 
 						<!-- Description -->
-						<p class="text-slate-700 leading-relaxed">
+						<p class="text-sm leading-relaxed text-slate-600">
 							{benefit.description}
 						</p>
 					</div>

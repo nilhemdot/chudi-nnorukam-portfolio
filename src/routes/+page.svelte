@@ -7,7 +7,7 @@
 	import Benefits from '$lib/components/Benefits.svelte';
 	import Offer from '$lib/components/Offer.svelte';
 	import Contact from '$lib/components/Contact.svelte';
-	import Footer from '$lib/components/Footer.svelte';
+	import ConversionPanel from '$lib/components/ConversionPanel.svelte';
 
 	import type { SiteConfig, Copy, Projects as ProjectsType, Experience as ExperienceType } from '$lib/types/data';
 
@@ -21,6 +21,9 @@
 	const copyData = copyJsonData as Copy;
 	const projectsData = projectsJsonData as ProjectsType;
 	const experienceData = experienceJsonData as ExperienceType;
+
+	// Receive form action data (errors/success) from the server
+	let { form } = $props();
 </script>
 
 <svelte:head>
@@ -76,15 +79,14 @@
 	</script>`}
 </svelte:head>
 
-<main id="main">
+<div id="hero">
 	<Hero copy={copyData.hero} />
-	<About config={siteConfig} stats={projectsData.stats} />
-	<Experience timeline={experienceData.timeline} />
-	<Projects projects={projectsData.projects} />
-	<UseCases />
-	<Benefits benefits={copyData.benefits} />
-	<Offer leadMagnet={siteConfig.leadMagnet} />
-	<Contact email={siteConfig.email} />
-</main>
-
-<Footer />
+</div>
+<About config={siteConfig} stats={projectsData.stats} />
+<Experience timeline={experienceData.timeline} />
+<Projects projects={projectsData.projects} />
+<UseCases />
+<Benefits benefits={copyData.benefits} />
+<Offer leadMagnet={siteConfig.leadMagnet} {form} />
+<Contact email={siteConfig.email} {form} />
+<ConversionPanel {form} />
