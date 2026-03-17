@@ -1,5 +1,12 @@
 [
   {
+    "id": "vuln-scanner",
+    "title": "Kill Chain Vulnerability Scanner",
+    "description": "Passive bug bounty security scanner covering all 7 phases of the Lockheed Martin Cyber Kill Chain: Reconnaissance, Weaponization, Delivery, Exploitation, Installation, C2, and Actions on Objectives.",
+    "tech": ["SvelteKit", "Security", "DNS", "CSP", "CORS"],
+    "status": "Live"
+  },
+  {
     "id": "agent-swarm",
     "title": "Autonomous Agent Swarm",
     "description": "A flocking simulation based on the Craig Reynolds Boids algorithm. Demonstrates emergent behavior from simple rules: Separation, Alignment, and Cohesion.",
